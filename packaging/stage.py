@@ -65,5 +65,6 @@ for package in ['lld@20','llvm@20','zstd']:
     base=Path('/opt/homebrew/opt')/package
     for f in list(base.glob('LICENSE*'))+list(base.glob('share/doc/*/LICENSE*')): shutil.copy(f,res/'Licenses'/(package+'-'+f.name))
 plist=app/"Contents/Info.plist";data=plistlib.loads(plist.read_bytes());data.update(CFBundleShortVersionString="1.0.3",CFBundleVersion="1.0.3");plist.write_bytes(plistlib.dumps(data))
+run(sys.executable,root/'packaging/audit-secrets.py',app)
 for path in [*libs.glob('*.dylib'),tools/'ld64.lld',tools/'ppca64',tools/'fpcres',mac/'lazbuild',mac/'FreeDelphiAssistant',mac/'FreeDelphi',app]:
     run('codesign','--force','--options','runtime','--timestamp','--sign',os.environ['SIGN_ID'],path)
