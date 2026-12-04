@@ -1,0 +1,33 @@
+object PatternEditor: TPatternEditor
+  Width = 620
+  Height = 340
+  object Tools: TControlBar
+    Align = alTop
+    Height = 50
+    object Swatches: TFlowPanel
+      Width = 300
+      Height = 36
+    end
+  end
+  object Cells: TDrawGrid
+    Left = 12
+    Top = 72
+    Width = 276
+    Height = 276
+    ColCount = 8
+    RowCount = 8
+    FixedCols = 0
+    FixedRows = 0
+    DefaultColWidth = 32
+    DefaultRowHeight = 32
+    OnDrawCell = DrawCell
+    OnSelectCell = ChooseCell
+  end
+  object Preview: TPaintBox
+    Left = 320
+    Top = 72
+    Width = 248
+    Height = 248
+    OnPaint = PaintPreview
+  end
+end

@@ -7,4 +7,5 @@ done
 sdk=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
 [[ -d "$sdk" ]] || sdk=$(/usr/bin/xcrun --sdk macosx --show-sdk-path)
 units="$bin/../units/aarch64-darwin"
-exec "$bin/ppca64" -n "@$bin/fpc.cfg" "$@" "-Fu$units/univint" "-Fu$units/*" "-Fu$units/rtl" "-FD$bin" "-XR$sdk" "-Fl$sdk/usr/lib" -vh- -vn-
+export PPC_CONFIG_PATH="$bin"
+exec "$bin/ppca64" "$@" "-Fu$units/univint" "-Fu$units/*" "-Fu$units/rtl" "-FD$bin" "-XR$sdk" "-Fl$sdk/usr/lib" -vh- -vn-

@@ -1,0 +1,11 @@
+{
+  "choices": [{
+    "message": {
+      "content": [
+        {"type": "text", "text": "# Motion study\n\nA **two-second** colour and sound test."},
+        {"type": "image_url", "image_url": {"url": "../media-studio/assets/frame.png"}},
+        {"type": "video_url", "video_url": {"url": "../media-studio/assets/motion.mp4"}}
+      ]
+    }
+  }]
+}

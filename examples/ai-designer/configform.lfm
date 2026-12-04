@@ -1,0 +1,60 @@
+object ConfigWindow: TConfigWindow
+  ClientWidth = 510
+  ClientHeight = 320
+  Caption = 'FreeDelphi | AI environment'
+  OnCreate = FormCreate
+  object KeyLabel: TLabel
+    Left = 16
+    Top = 15
+    Caption = 'Application API key'
+  end
+  object KeyEdit: TEdit
+    Left = 16
+    Top = 38
+    Width = 461
+    PasswordChar = '*'
+  end
+  object BaseLabel: TLabel
+    Left = 16
+    Top = 77
+    Caption = 'API base URL'
+  end
+  object BaseEdit: TEdit
+    Left = 16
+    Top = 99
+    Width = 461
+  end
+  object ModelLabel: TLabel
+    Left = 16
+    Top = 137
+    Caption = 'Model'
+  end
+  object ModelEdit: TEdit
+    Left = 16
+    Top = 159
+    Width = 461
+  end
+  object ApplyButton: TButton
+    Left = 16
+    Top = 204
+    Width = 160
+    Caption = 'Apply configuration'
+    OnClick = ApplyClick
+  end
+  object StatusLabel: TLabel
+    Left = 16
+    Top = 258
+    Caption = 'Enter independent credentials for this application.'
+  end
+  object Environment: TFDAIEnvironment
+    BaseURL = 'https://zenmux.ai/api/v1'
+    Model = 'openai/gpt-6.2-sol'
+    Left = 370
+    Top = 210
+  end
+  object Request: TFDAIRequest
+    Environment = Environment
+    Left = 430
+    Top = 210
+  end
+end

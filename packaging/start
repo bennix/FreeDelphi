@@ -3,7 +3,7 @@ set -eu
 r=$(cd "$(dirname "$0")" && pwd)
 mac="$r/../MacOS"
 support="${FREEDELPHI_SUPPORT:-$HOME/Library/Application Support/FreeDelphi}"
-runtime="$support/runtime-1.0.0"
+runtime="$support/runtime-1.0.1"
 export PATH="$r/tools:/usr/bin:/bin:/usr/sbin:/sbin"
 if ! /usr/bin/xcrun --sdk macosx --show-sdk-path >/dev/null 2>&1; then
   /usr/bin/osascript -e 'display alert "FreeDelphi" message "Install Apple Command Line Tools (xcode-select --install) to build macOS applications. 编译 macOS 程序需要 Apple 命令行工具。"'
@@ -28,7 +28,12 @@ profile="$support/profile"
 [[ -e "$profile/component-knowledge.json" ]] || cp "$r/overlay/component-knowledge.json" "$profile/"
 /usr/bin/python3 "$r/profile.py" "$profile" "$ide" "$r/tools/fpc" "$runtime/fpc-3.2.2"
 export FREEDELPHI_COMPILER="$r/tools/fpc"
+/usr/bin/python3 "$r/install-examples.py" "$r/ComponentKit" "$support/ComponentKit"
+/usr/bin/python3 "$r/catalog.py" "$support/ComponentKit/examples" "$ide/examples" "$r/overlay/component-knowledge.json" "$support/ComponentKit/catalog.html"
 if [[ ! -d "$support/Counter" ]]; then cp -R "$r/Counter" "$support/Counter"; fi
+# Package links belong to the active profile and can be removed or relocated.
+"$mac/lazbuild" "--pcp=$profile" "--lazarusdir=$ide" "--compiler=$r/tools/fpc" \
+  --add-package-link "$support/ComponentKit/components/freedelphicontrols.lpk"
 if [[ ! -f "$runtime/.packages-ready" ]]; then
   /usr/bin/osascript -e 'display notification "Preparing the Free Pascal and Cocoa packages for first use…" with title "FreeDelphi"' >/dev/null 2>&1 || true
   "$mac/lazbuild" "--pcp=$profile" "--lazarusdir=$ide" "--compiler=$r/tools/fpc" --widgetset=cocoa "$support/Counter/counter.lpi" >"$support/first-build.log" 2>&1 || {

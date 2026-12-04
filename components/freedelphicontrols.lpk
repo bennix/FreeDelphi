@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="FreeDelphiControls"/>
+    <Type Value="RunAndDesignTime"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths><UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)/$(LCLWidgetType)"/></SearchPaths>
+    </CompilerOptions>
+    <Files Count="7">
+      <Item1><Filename Value="fdmedia.pas"/><UnitName Value="FDMedia"/></Item1>
+      <Item2><Filename Value="fdai.pas"/><UnitName Value="FDAI"/></Item2>
+      <Item3><Filename Value="fdregister.pas"/><UnitName Value="FDRegister"/><HasRegisterProc Value="True"/></Item3>
+      <Item4><Filename Value="fdmarkdown.pas"/><UnitName Value="FDMarkdown"/></Item4>
+      <Item5><Filename Value="fdaistream.pas"/><UnitName Value="FDAIStream"/></Item5>
+      <Item6><Filename Value="fdimagegen.pas"/><UnitName Value="FDImageGen"/></Item6>
+      <Item7><Filename Value="fdnetwork.pas"/><UnitName Value="FDNetwork"/></Item7>
+    </Files>
+    <RequiredPkgs Count="1"><Item1><PackageName Value="LCL"/></Item1></RequiredPkgs>
+    <UsageOptions><UnitPath Value="$(PkgOutDir)"/></UsageOptions>
+  </Package>
+</CONFIG>

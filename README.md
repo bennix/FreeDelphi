@@ -4,6 +4,9 @@
 
 The Apple Silicon DMG bundles the IDE, Free Pascal compiler and units, Lazarus/LCL sources, linker, AI assistant, component knowledge index and a runnable calculator. Install Apple's Command Line Tools (tested with macOS SDK 26.5), then drag FreeDelphi to Applications. First launch initializes a writable toolchain and sample under Application Support. No Homebrew installation is required for the DMG.
 
+[组件样例与配套环境 / Component projects](examples/README.md) · [组件面板图标 / Palette icons](docs/assets/component-palette.png)
+
+
 发行版自带编译器、源码和运行示例。首次启动会在本机展开资源和编译依赖。以下命令用于源码开发构建。
 
 

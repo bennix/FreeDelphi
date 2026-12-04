@@ -41,6 +41,18 @@ if [[ ! -x "$ide/lazarus" || ! -x "$ide/lazbuild" || ! -e "$ide/.freedelphi" ||
   make -C "$ide" all LCL_PLATFORM=cocoa FPC="$compiler"
   touch "$ide/.freedelphi"
 fi
+# Link the design-time package into the IDE so the palette is available at startup.
+controls_stamp="$ide/.freedelphi-controls"
+controls_package="$PWD/../components/freedelphicontrols.lpk"
+if [[ ! -e "$controls_stamp" || "$ide/.freedelphi" -nt "$controls_stamp" ]] ||
+   [[ -n "$(find ../components -maxdepth 1 -type f -newer "$controls_stamp" -print -quit)" ]]; then
+  "$ide/lazbuild" "--pcp=$PWD/profile" "--lazarusdir=$PWD/$ide" "--compiler=$compiler" \
+    --widgetset=cocoa --add-package --build-ide= "$controls_package"
+  touch "$controls_stamp"
+fi
+# Repair a missing profile link even when the IDE binary is already current.
+"$ide/lazbuild" "--pcp=$PWD/profile" "--lazarusdir=$PWD/$ide" "--compiler=$compiler" \
+  --add-package-link "$controls_package"
 app=../FreeDelphi.app/Contents/MacOS/FreeDelphi
 if [[ ! -x "$app" || "$ide/lazarus" -nt "$app" ]]; then
   cp "$ide/lazarus" "$app.new"
@@ -103,3 +115,4 @@ if [[ ! -x "$helper" || ../assistant/Assistant.swift -nt "$helper" ]]; then
   xcrun swiftc -target arm64-apple-macos12.0 ../assistant/Assistant.swift -o "$helper.new"
   mv "$helper.new" "$helper"
 fi
+python3 ../packaging/catalog.py ../examples "$ide/examples" ../branding/component-knowledge.json component-catalog.html

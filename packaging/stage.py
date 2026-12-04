@@ -25,7 +25,16 @@ for node in list(units):
         for key,value in [("Loaded","True"),("LoadedDesigner","True"),("EditorIndex","0")]:
             ET.SubElement(node,key,Value=value)
 units.set("Count",str(len(units))); tree.write(res/"Counter/counter.lpi",encoding="utf-8")
-for f in ["start","profile.py"]: copy(root/"packaging"/f,res/f)
+# Preserve project-relative component and fixture paths in the writable sample kit.
+kit = res / "ComponentKit"
+shutil.copytree(root / "components", kit / "components",
+                ignore=shutil.ignore_patterns("lib", "backup", "*.compiled", ".DS_Store"))
+for project in (root / "examples").iterdir():
+    if project.is_dir() and project.name != "counter":
+        shutil.copytree(project, kit / "examples" / project.name,
+                        ignore=shutil.ignore_patterns("lib", "backup", "*.lps", ".DS_Store"))
+shutil.copy(root / "examples/README.md", kit / "README.md")
+for f in ["start","profile.py","install-examples.py","catalog.py"]: copy(root/"packaging"/f,res/f)
 run("clang","-arch","arm64",root/"packaging/launcher.c","-o",mac/"StartFreeDelphi")
 run("xcrun","swiftc","-target","arm64-apple-macos12.0",root/"assistant/Assistant.swift","-o",mac/"FreeDelphiAssistant")
 copy(root/".tools/lazarus-lazarus_4_4/lazbuild",mac/"lazbuild")
@@ -55,6 +64,6 @@ for f in (root/".tools/lazarus-lazarus_4_4").glob("COPYING*"): shutil.copy(f,res
 for package in ['lld@20','llvm@20','zstd']:
     base=Path('/opt/homebrew/opt')/package
     for f in list(base.glob('LICENSE*'))+list(base.glob('share/doc/*/LICENSE*')): shutil.copy(f,res/'Licenses'/(package+'-'+f.name))
-plist=app/"Contents/Info.plist";data=plistlib.loads(plist.read_bytes());data.update(CFBundleShortVersionString="1.0.0",CFBundleVersion="1.0.0");plist.write_bytes(plistlib.dumps(data))
+plist=app/"Contents/Info.plist";data=plistlib.loads(plist.read_bytes());data.update(CFBundleShortVersionString="1.0.3",CFBundleVersion="1.0.3");plist.write_bytes(plistlib.dumps(data))
 for path in [*libs.glob('*.dylib'),tools/'ld64.lld',tools/'ppca64',tools/'fpcres',mac/'lazbuild',mac/'FreeDelphiAssistant',mac/'FreeDelphi',app]:
     run('codesign','--force','--options','runtime','--timestamp','--sign',os.environ['SIGN_ID'],path)

@@ -251,3 +251,34 @@ update(root / "ide/packages/ideproject/project.pp", prevent_resource_self_refere
 update(root / "ide/buildmanager.pas", lambda text: text.replace(
     "'-Fr'+CodeToolBoss.DefinePool.EnglishErrorMsgFilename;",
     "'-Fr\"'+CodeToolBoss.DefinePool.EnglishErrorMsgFilename+'\"';"))
+
+# Component frames encode the type tag in one byte. FPC on arm64 uses a
+# four-byte TValueType, so initialize its upper bytes before peeking the tag.
+update(root / "lcl/lresources.pp", lambda text: text.replace(
+    "  FQueue.Top(vt,1);\n  case vt of",
+    "  vt:=vaNull;\n  FQueue.Top(vt,SizeOf(Byte));\n  case vt of"))
+
+# The stream overload has no destination pointer; write the queued source bytes.
+update(root / "components/lazutils/dynqueue.pas", lambda text: text.replace(
+    "TransferredCount:=AStream.Write(Dest^,CurCount);",
+    "TransferredCount:=AStream.Write(Source^,CurCount);"))
+
+# Extended tab sheets live in a TTabControl container; only the internal
+# notebook's native pages have an NSTabView parent.
+def cocoa_page_parent(text):
+    text = text.replace("    tabview := TCocoaTabControl(AWinControl.Parent.Handle);\n    tabview.setAllowsTruncatedLabels(false);",
+        """    if NSObject(AWinControl.Parent.Handle).isKindOfClass(TCocoaTabControl.classClass) then
+      tabview := TCocoaTabControl(AWinControl.Parent.Handle)
+    else
+      tabview := nil;
+    if tabview <> nil then tabview.setAllowsTruncatedLabels(false);""")
+    text = text.replace("    UpdateTabAndArrowVisibility( TCocoaTabControl(AWinControl.Parent.Handle) );",
+                        "    if TCocoaTabPageView(AWinControl.Handle).tabView <> nil then\n"
+                        "      UpdateTabAndArrowVisibility(TCocoaTabPageView(AWinControl.Handle).tabView);")
+    text = text.replace("  i := TCocoaTabControl(ATabControl.Handle).exttabIndexOfTabViewItem(tb.tabPage);",
+                        "  if tb.tabView = nil then Exit;\n  i := tb.tabView.exttabIndexOfTabViewItem(tb.tabPage);")
+    text = text.replace("  TCocoaTabControl(ATabControl.Handle).extselectTabViewItemAtIndex(i);",
+                        "  tb.tabView.extselectTabViewItemAtIndex(i);")
+    return text.replace("  ndx := tv.tabView.exttabIndexOfTabViewItem(tv.tabPage);",
+                        "  if tv.tabView <> nil then\n    ndx := tv.tabView.exttabIndexOfTabViewItem(tv.tabPage)\n  else ndx := -1;")
+update(root / "lcl/interfaces/cocoa/cocoawscomctrls.pas", cocoa_page_parent)
