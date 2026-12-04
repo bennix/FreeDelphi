@@ -1,0 +1,23 @@
+#!/usr/bin/python3
+"""Adapt FPC 3.2.2's legacy Darwin section directive for Apple's assembler."""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+args = sys.argv[1:]
+clang = "/Library/Developer/CommandLineTools/usr/bin/clang"
+if args and args[-1].endswith(".s") and "assembler" in args:
+    source = Path(args[-1])
+    with source.open("rb") as stream:
+        original = stream.read()
+    updated, count = re.subn(rb"(?m)^([ \t]*\.section[ \t]+)__DATA,[ \t]*__datacoal_nt,[ \t]*coalesced[ \t]*$",
+                             rb"\1__DATA,__data", original)
+    if count:
+        with tempfile.NamedTemporaryFile(suffix=".s", dir=source.parent) as tmp:
+            tmp.write(updated)
+            tmp.flush()
+            sys.exit(subprocess.call([clang, *args[:-1], tmp.name]))
+os.execv(clang, [clang, *args])

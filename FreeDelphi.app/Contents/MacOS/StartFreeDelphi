@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/../../.."
+./setup.command
+if [[ $# == 0 ]]; then set -- "$PWD/examples/counter/counter.lpi"; fi
+exec "$PWD/FreeDelphi.app/Contents/MacOS/FreeDelphi" "--pcp=$PWD/.tools/profile" "--lazarusdir=$PWD/.tools/lazarus-lazarus_4_4" "$@"

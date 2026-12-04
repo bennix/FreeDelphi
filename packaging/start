@@ -1,0 +1,39 @@
+#!/bin/bash
+set -eu
+r=$(cd "$(dirname "$0")" && pwd)
+mac="$r/../MacOS"
+support="${FREEDELPHI_SUPPORT:-$HOME/Library/Application Support/FreeDelphi}"
+runtime="$support/runtime-1.0.0"
+export PATH="$r/tools:/usr/bin:/bin:/usr/sbin:/sbin"
+if ! /usr/bin/xcrun --sdk macosx --show-sdk-path >/dev/null 2>&1; then
+  /usr/bin/osascript -e 'display alert "FreeDelphi" message "Install Apple Command Line Tools (xcode-select --install) to build macOS applications. 编译 macOS 程序需要 Apple 命令行工具。"'
+  exit 1
+fi
+mkdir -p "$support/profile"
+if [[ ! -d "$runtime" ]]; then
+  stage=$(mktemp -d "$support/runtime.XXXXXX")
+  trap '[[ ! -d "$stage" ]] || /bin/rm -r "$stage"' EXIT
+  for src in "$r"/sources/*.tar.gz; do /usr/bin/tar -xzf "$src" -C "$stage"; done
+  ide="$stage/lazarus-lazarus_4_4"
+  /usr/bin/python3 "$r/overlay/brand-ide.py" "$ide"
+  cp "$r/overlay/FreeDelphiAI.pas" "$ide/ide/freedelphiai.pas"
+  cp "$r/overlay/ComponentKnowledge.pas" "$ide/ide/componentknowledge.pas"
+  cp "$r/overlay/aioptions.lfm" "$ide/ide/aioptions.lfm"
+  cp "$r/overlay/ide.res" "$ide/ide/lazarus.res"
+  cp "$r/overlay/splash_logo.res" "$ide/images/splash_logo.res"
+  /usr/bin/python3 -c 'import os,sys; a,b=sys.argv[1:]; os.rename(a,b) if not os.path.isdir(b) else None' "$stage" "$runtime"
+fi
+ide="$runtime/lazarus-lazarus_4_4"
+profile="$support/profile"
+[[ -e "$profile/component-knowledge.json" ]] || cp "$r/overlay/component-knowledge.json" "$profile/"
+/usr/bin/python3 "$r/profile.py" "$profile" "$ide" "$r/tools/fpc" "$runtime/fpc-3.2.2"
+export FREEDELPHI_COMPILER="$r/tools/fpc"
+if [[ ! -d "$support/Counter" ]]; then cp -R "$r/Counter" "$support/Counter"; fi
+if [[ ! -f "$runtime/.packages-ready" ]]; then
+  /usr/bin/osascript -e 'display notification "Preparing the Free Pascal and Cocoa packages for first use…" with title "FreeDelphi"' >/dev/null 2>&1 || true
+  "$mac/lazbuild" "--pcp=$profile" "--lazarusdir=$ide" "--compiler=$r/tools/fpc" --widgetset=cocoa "$support/Counter/counter.lpi" >"$support/first-build.log" 2>&1 || {
+    /usr/bin/open -a TextEdit "$support/first-build.log"; exit 1;
+  }
+  touch "$runtime/.packages-ready"
+fi
+exec "$mac/FreeDelphi" "--pcp=$profile" "--lazarusdir=$ide" "${@:-$support/Counter/counter.lpi}"

@@ -1,0 +1,16 @@
+.tools/
+*.lps
+*.compiled
+examples/counter/lib/
+examples/counter/backup/
+examples/counter/counter
+examples/counter/counter.app/
+examples/counter/*.res
+.DS_Store
+FreeDelphi.app/Contents/MacOS/FreeDelphi
+FreeDelphi.app/Contents/MacOS/FreeDelphiAssistant
+dist/
+**/__pycache__/
+examples/counter/ppas*.sh
+examples/counter/link*.res
+examples/counter/symbol_order.fpc

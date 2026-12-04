@@ -1,0 +1,27 @@
+object CounterForm: TCounterForm
+  Left = 428
+  Height = 223
+  Top = 336
+  Width = 368
+  Caption = '计数器'
+  ClientHeight = 223
+  ClientWidth = 368
+  Position = poScreenCenter
+  LCLVersion = '4.4.0.0'
+  object CountLabel: TLabel
+    Left = 32
+    Height = 16
+    Top = 32
+    Width = 44
+    Caption = '计数：0'
+  end
+  object AddButton: TButton
+    Left = 64
+    Height = 48
+    Top = 64
+    Width = 192
+    Caption = '加一'
+    TabOrder = 0
+    OnClick = AddButtonClick
+  end
+end

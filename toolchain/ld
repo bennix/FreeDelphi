@@ -1,0 +1,14 @@
+#!/bin/bash
+# FPC 3.2.2 emits older Objective-C metadata. Link against the macOS 26 SDK.
+set -eu
+# FPC emits this obsolete pair for Darwin. LLD accepts it only for compatibility.
+args=(-platform_version macos 11.0 26.5)
+while (( $# )); do
+  if [[ "$1" == -multiply_defined && ${2-} == suppress ]]; then
+    shift 2
+  else
+    args+=("$1")
+    shift
+  fi
+done
+exec /opt/homebrew/opt/lld@20/bin/ld64.lld "${args[@]}"

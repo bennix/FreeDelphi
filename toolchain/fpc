@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+tools_dir=$(cd "$(dirname "$0")" && pwd)
+options=("-FD$tools_dir" -XR/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk)
+if [[ ${FREEDELPHI_VERBOSE_BUILD:-0} != 1 ]]; then
+  options+=(-vh- -vn-)
+  case "$PWD/" in
+    "${tools_dir%/*}/.tools/lazarus-lazarus_4_4/"*) options+=(-vw-) ;;
+  esac
+fi
+exec /opt/homebrew/bin/fpc "$@" "${options[@]}"
