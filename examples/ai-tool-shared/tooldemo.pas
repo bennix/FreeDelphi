@@ -1,7 +1,7 @@
 unit ToolDemo;
 {$mode objfpc}{$H+}
 interface
-uses Classes, Forms, SysUtils, StdCtrls, ToolWork;
+uses Classes, Forms, SysUtils, StdCtrls, ToolWork, FDAI;
 
 type
   TToolController = class(TComponent)
@@ -12,7 +12,7 @@ type
     Path: string;
     procedure Finished(Sender: TObject);
   public
-    procedure Start(Kind: TDemoKind; const Key, Base, Model, Prompt: string;
+    procedure Start(Request: TFDAIRequest; Kind: TDemoKind; const Key, Base, Model, Prompt: string;
       RunControl, OpenControl: TButton; ResultControl: TMemo);
     procedure OpenResult;
     function Idle: Boolean;
@@ -27,7 +27,7 @@ begin
   Result := Job = nil;
 end;
 
-procedure TToolController.Start(Kind: TDemoKind; const Key, Base, Model, Prompt: string;
+procedure TToolController.Start(Request: TFDAIRequest; Kind: TDemoKind; const Key, Base, Model, Prompt: string;
   RunControl, OpenControl: TButton; ResultControl: TMemo);
 begin
   if not Idle then Exit;
@@ -35,10 +35,15 @@ begin
   if Trim(Key) = '' then begin Output.Text := 'Enter your application API key.'; Exit end;
   RunButton := RunControl;
   OpenButton := OpenControl;
+  if (Request = nil) or (Request.Environment = nil) then begin
+    Output.Text := 'Assign Request.Environment in the form designer.';
+    Exit;
+  end;
   Job := TToolWork.Create(Kind);
-  Job.Key := Key;
-  Job.BaseURL := Base;
-  Job.Model := Model;
+  Request.Environment.APIKey := Key;
+  Request.Environment.BaseURL := Base;
+  Request.Environment.Model := Model;
+  Job.Request := Request;
   Job.Prompt := Prompt;
   Job.OnTerminate := @Finished;
   Job.FreeOnTerminate := True;

@@ -3,19 +3,13 @@ unit FDImageGen;
 interface
 uses Classes, SysUtils, FDAI;
 type
-  TFDImageGenerator = class(TComponent)
+  TFDImageGenerator = class(TFDAIBoundRequest)
   private
-    FEnvironment: TFDAIEnvironment;
-    FModel, FVertexBaseURL: string;
-    procedure SetEnvironment(Value: TFDAIEnvironment);
-  protected
-    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+    FVertexBaseURL: string;
   public
     constructor Create(AOwner: TComponent); override;
     function Generate(const Prompt: string): string;
   published
-    property Environment: TFDAIEnvironment read FEnvironment write SetEnvironment;
-    property Model: string read FModel write FModel;
     property VertexBaseURL: string read FVertexBaseURL write FVertexBaseURL;
   end;
   TFDOpenAIFlare = class(TFDImageGenerator);
@@ -32,7 +26,7 @@ uses CocoaAll, FPJSON, JSONParser, StrUtils, FDNetwork;
 constructor TFDImageGenerator.Create(AOwner: TComponent);
 begin
   inherited;
-  FModel := 'openai/gpt-image-2.6-flare';
+  Model := 'openai/gpt-image-2.6-flare';
 end;
 
 constructor TFDGeminiNanoBanana.Create(AOwner: TComponent);
@@ -47,20 +41,6 @@ begin
   Model := 'bytedance/doubao-seedream-5.0-flash';
 end;
 
-procedure TFDImageGenerator.SetEnvironment(Value: TFDAIEnvironment);
-begin
-  if FEnvironment = Value then Exit;
-  if Assigned(FEnvironment) then FEnvironment.RemoveFreeNotification(Self);
-  FEnvironment := Value;
-  if Assigned(Value) then Value.FreeNotification(Self);
-end;
-
-procedure TFDImageGenerator.Notification(AComponent: TComponent; Operation: TOperation);
-begin
-  inherited;
-  if (Operation = opRemove) and (AComponent = FEnvironment) then FEnvironment := nil;
-end;
-
 function TFDImageGenerator.Generate(const Prompt: string): string;
 var
   Base, Address, Provider, ShortName, Payload, Reply, ImageData, MIME: string;
@@ -69,16 +49,17 @@ var
   Root, Part, Parts, DataNode: TJSONData;
   I, Slash: Integer;
   Pool: NSAutoreleasePool;
-  Request: NSMutableURLRequest;
+  Prepared: NSMutableURLRequest;
+  Config: TFDAIEnvironment;
   Data: NSData;
 begin
-  if FEnvironment = nil then raise EInvalidOp.Create('Assign an AI environment');
+  Config := Transport.ConfiguredEnvironment;
   if Trim(Prompt) = '' then raise EConvertError.Create('Enter an image prompt');
   Slash := Pos('/', Model);
   if Slash < 2 then raise EConvertError.Create('Expected provider/model');
   Provider := Copy(Model, 1, Slash-1);
   ShortName := Copy(Model, Slash+1, MaxInt);
-  Base := ExcludeTrailingPathDelimiter(FEnvironment.BaseURL);
+  Base := ExcludeTrailingPathDelimiter(Trim(Config.BaseURL));
   IsGemini := Provider = 'google';
   IsPredict := Provider = 'bytedance';
   if IsGemini or IsPredict then begin
@@ -107,13 +88,9 @@ begin
   end;
   Pool := NSAutoreleasePool.alloc.init;
   try
-    Request := NSMutableURLRequest.requestWithURL(NSURL.URLWithString(NSString.stringWithUTF8String(PChar(Address))));
-    Request.setHTTPMethod(NSSTR('POST'));
-    Request.setTimeoutInterval(240);
-    Request.setValue_forHTTPHeaderField(NSSTR('application/json'), NSSTR('Content-Type'));
-    Request.setValue_forHTTPHeaderField(NSString.stringWithUTF8String(PChar('Bearer '+FEnvironment.ResolveKey)),NSSTR('Authorization'));
-    Request.setHTTPBody(NSData.dataWithBytes_length(PChar(Payload),Length(Payload)));
-    Data := FetchBytes(Request);
+    Prepared := Transport.PrepareJSON(Address, Payload);
+    Prepared.setTimeoutInterval(240);
+    Data := FetchBytes(Prepared);
     SetString(Reply,PAnsiChar(Data.bytes),Data.length);
   finally
     Pool.drain;

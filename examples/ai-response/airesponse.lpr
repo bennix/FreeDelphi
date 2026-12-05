@@ -21,9 +21,10 @@ begin
     Folder := ExtractFileDir(Folder);
   Attachments := TFDAIAttachments.Create(nil);
   Response := TFDAIResponse.Create(nil);
-  Request := TFDAIRequest.Create(nil);
-  Environment := TFDAIEnvironment.Create(Request);
-  Request.Environment := Environment;
+  Application.Initialize;
+  Window := TAiresponseLayout.Create(nil);
+  Request := Window.Request;
+  Environment := Request.Environment;
   try
     if (ParamCount > 0) and (ParamStr(1) = '--probe') then begin
       ReadLn(InputKey);
@@ -60,28 +61,22 @@ begin
       '{"type":"video_url","video_url":{"url":"motion.mp4"}}]}}]}');
     if (Response.Markdown <> '## Media preview') or (Response.Images[0] <> 'frame.png') or
       (Response.Videos[0] <> 'motion.mp4') then raise Exception.Create('Response routing failed');
-    Application.Initialize;
-    Window := TAiresponseLayout.Create(nil);
-    try
-      OutputView := Window.LayoutOutputView;
-      OutputView.Lines.Add('Offline response / 离线响应');
-      OutputView.Lines.Add('Request parts / 请求片段: ' + IntToStr(PartCount));
-      OutputView.Lines.Add('');
-      OutputView.Lines.Add('Markdown: ' + Response.Markdown);
-      OutputView.Lines.Add('Image / 图片: ' + Response.Images[0]);
-      OutputView.Lines.Add('Video / 视频: ' + Response.Videos[0]);
-      if SelfTest then begin
-        Window.Show;
-        Application.ProcessMessages;
-        if Pos(Response.Videos[0], OutputView.Text) = 0 then
-          raise Exception.Create('Missing video in result window');
-      end else
-        Window.ShowModal;
-    finally
-      Window.Free;
-    end;
+    OutputView := Window.LayoutOutputView;
+    OutputView.Lines.Add('Offline response / 离线响应');
+    OutputView.Lines.Add('Request parts / 请求片段: ' + IntToStr(PartCount));
+    OutputView.Lines.Add('');
+    OutputView.Lines.Add('Markdown: ' + Response.Markdown);
+    OutputView.Lines.Add('Image / 图片: ' + Response.Images[0]);
+    OutputView.Lines.Add('Video / 视频: ' + Response.Videos[0]);
+    if SelfTest then begin
+      Window.Show;
+      Application.ProcessMessages;
+      if Pos(Response.Videos[0], OutputView.Text) = 0 then
+        raise Exception.Create('Missing video in result window');
+    end else
+      Window.ShowModal;
   finally
-    Request.Free;
+    Window.Free;
     Response.Free;
     Attachments.Free;
   end;

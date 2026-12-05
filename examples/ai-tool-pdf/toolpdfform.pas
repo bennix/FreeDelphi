@@ -1,9 +1,11 @@
 unit toolpdfform;
 {$mode objfpc}{$H+}
 interface
-uses Classes, Forms, StdCtrls, ToolDemo;
+uses Classes, Forms, StdCtrls, ToolDemo, FDAI;
 type
   TPdfForm = class(TForm)
+    Environment: TFDAIEnvironment;
+    Request: TFDAIRequest;
     KeyEdit, BaseEdit, ModelEdit, PromptEdit: TEdit;
     RunButton, OpenButton: TButton;
     Output: TMemo;
@@ -22,6 +24,8 @@ uses ToolWork;
 procedure TPdfForm.FormCreate(Sender: TObject);
 begin
   Controller := TToolController.Create(Self);
+  BaseEdit.Text := Environment.BaseURL;
+  ModelEdit.Text := Environment.Model;
 end;
 
 procedure TPdfForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -31,7 +35,7 @@ end;
 
 procedure TPdfForm.RunClick(Sender: TObject);
 begin
-  Controller.Start(dkPDF, KeyEdit.Text, BaseEdit.Text, ModelEdit.Text,
+  Controller.Start(Request, dkPDF, KeyEdit.Text, BaseEdit.Text, ModelEdit.Text,
     PromptEdit.Text, RunButton, OpenButton, Output);
 end;
 

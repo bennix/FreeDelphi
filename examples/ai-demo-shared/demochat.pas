@@ -1,12 +1,12 @@
 unit DemoChat;
 {$mode objfpc}{$H+}
 interface
-procedure RunDemo(const Title, Model, Question: string; WithImage: Boolean);
+procedure RunDemo(const Title, Question: string; WithImage: Boolean);
 implementation
 uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, SysUtils, Classes,
   Dialogs, FDMedia, FDAI, FDAIStream, FDMarkdown, demochatlayout;
 
-var DemoTitle, DemoModel, DemoQuestion: string; UseImage: Boolean;
+var DemoTitle, DemoQuestion: string; UseImage: Boolean;
 type
   TChat = class(TDemoChatLayout)
   private
@@ -34,10 +34,8 @@ constructor TChat.Create(AOwner: TComponent);
 var Bar: TPanel; Choose: TButton; ProbeKey, Folder, AssetName: string;
 begin
   inherited Create(AOwner);
-  Caption := DemoTitle + ' · ' + DemoModel;
-
-  Config := TFDAIEnvironment.Create(Self);
-  Config.Model := DemoModel;
+  Config := Request.ConfiguredEnvironment;
+  Caption := DemoTitle + ' · ' + Config.Model;
   ExpectTest := (ParamCount > 0) and (ParamStr(1) = '--probe');
   if ExpectTest then begin
     ReadLn(ProbeKey);
@@ -51,7 +49,7 @@ begin
   KeyEdit := LayoutKeyEdit;
 
   Stream := TFDAIStream.Create(Self);
-  Stream.Environment := Config;
+  Stream.Request := Request;
   Stream.OnDelta := @Chunk;
   Stream.OnComplete := @Complete;
   Stream.OnError := @Failed;
@@ -148,11 +146,11 @@ begin
   if ExpectTest then WriteLn(StdErr, Reason);
 end;
 
-procedure RunDemo(const Title, Model, Question: string; WithImage: Boolean);
+procedure RunDemo(const Title, Question: string; WithImage: Boolean);
 var Window: TChat; Deadline: QWord; Reported: Boolean;
 begin
   try
-  DemoTitle := Title; DemoModel := Model; DemoQuestion := Question; UseImage := WithImage;
+  DemoTitle := Title; DemoQuestion := Question; UseImage := WithImage;
   Application.Initialize;
   Application.CreateForm(TChat, Window);
   if not Window.ExpectTest then Application.Run

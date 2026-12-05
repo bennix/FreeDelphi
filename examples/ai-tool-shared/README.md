@@ -12,7 +12,7 @@
 
 ## Connect the components
 
-Place a TFDAIEnvironment and a TFDAIToolSession on a form. Assign Session.Environment and set the application API key at runtime. Add one TFDAITool per local operation. Set its Session, ToolName, Description and Parameters (a JSON object schema), then bind OnExecute. The handler receives a borrowed JSON object, validates its fields, and assigns the tool result to Value. Raising an exception returns an error to the model. Only include exception details suitable for the model.
+Place one TFDAIEnvironment and one TFDAIRequest on the form or a shared data module. Bind Request.Environment to Environment and set the API key at runtime. Assign Session.Request to the same Request. Streams, image generators and tool sessions can share it across forms. Add one TFDAITool per local operation. Set its Session, ToolName, Description and Parameters (a JSON object schema), then bind OnExecute. The handler receives a borrowed JSON object, validates its fields, and assigns the tool result to Value. Raising an exception returns an error to the model. Only include exception details suitable for the model.
 
 Call Session.Run(prompt) from a worker thread. Both the synchronous request and handlers run on the calling thread. Keep the session, environment and tools alive and their configuration fixed until Run returns. Each Run starts a fresh conversation. Multiple tool calls in a response execute in order. MaxRounds bounds successive tool rounds (default six), with up to 32 calls per response. Use a model and endpoint that implement Chat Completions function tools. No streaming is required by these examples.
 

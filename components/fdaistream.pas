@@ -5,7 +5,7 @@ uses Classes, SysUtils, FDAI, CocoaAll, FDNetwork;
 
 type
   TFDStreamEvent = procedure(Sender: TObject; const Value: string) of object;
-  TFDAIStream = class(TFDAIRequest)
+  TFDAIStream = class(TFDAIBoundRequest)
   private
     FTransfer: TFDTransfer;
     FPending, FEventData: RawByteString;
@@ -37,13 +37,11 @@ begin
 end;
 
 procedure TFDAIStream.Start(const Prompt: string; Attachments: TFDAIAttachments);
-var Request: NSMutableURLRequest;
+var Prepared: NSMutableURLRequest;
 begin
   if Active then raise EInvalidOp.Create('Stream already active');
-  if Environment = nil then raise EInvalidOp.Create('Assign an AI environment');
-  Request := BuildChatRequest(ExcludeTrailingPathDelimiter(Trim(Environment.BaseURL)) +
-    '/chat/completions', Environment.Model, Environment.ResolveKey, Prompt, Attachments, True);
-  FTransfer := TFDTransfer.Create(Request,NSOperationQueue.mainQueue);
+  Prepared := Transport.PrepareChat(Prompt, Attachments, True);
+  FTransfer := TFDTransfer.Create(Prepared,NSOperationQueue.mainQueue);
   FTransfer.OnBytes := @Receive;
   FTransfer.OnEnd := @Ended;
   FTransfer.Start;

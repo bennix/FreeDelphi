@@ -37,12 +37,27 @@ type
     procedure Notification(AComponent: TComponent; Operation: TOperation); override;
   public
     constructor Create(AOwner: TComponent); override;
+    function PrepareChat(const Prompt: string; Attachments: TFDAIAttachments;
+      Streaming: Boolean): NSMutableURLRequest;
+    function PrepareJSON(const Address, Payload: string): NSMutableURLRequest;
+    function ConfiguredEnvironment: TFDAIEnvironment;
     function SendConfigured(const Prompt: string; Attachments: TFDAIAttachments = nil): string;
     function Send(const APIKey, Prompt: string; Attachments: TFDAIAttachments): string;
   published
     property Environment: TFDAIEnvironment read FEnvironment write SetEnvironment;
     property Endpoint: string read FEndpoint write FEndpoint;
     property Model: string read FModel write FModel;
+  end;
+
+  TFDAIBoundRequest = class(TFDAIRequest)
+  private
+    FRequest: TFDAIRequest;
+    procedure SetRequest(Value: TFDAIRequest);
+  protected
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+    function Transport: TFDAIRequest;
+  published
+    property Request: TFDAIRequest read FRequest write SetRequest;
   end;
 
   TFDAIResponse = class(TComponent)
@@ -93,13 +108,55 @@ begin
   if (Operation = opRemove) and (AComponent = FEnvironment) then FEnvironment := nil;
 end;
 
-function TFDAIRequest.SendConfigured(const Prompt: string; Attachments: TFDAIAttachments): string;
-var Base: string;
+procedure TFDAIBoundRequest.SetRequest(Value: TFDAIRequest);
+begin
+  if FRequest = Value then Exit;
+  if Assigned(FRequest) then FRequest.RemoveFreeNotification(Self);
+  FRequest := Value;
+  if Assigned(Value) then Value.FreeNotification(Self);
+end;
+
+procedure TFDAIBoundRequest.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  inherited;
+  if (Operation = opRemove) and (AComponent = FRequest) then FRequest := nil;
+end;
+
+function TFDAIBoundRequest.Transport: TFDAIRequest;
+begin
+  if Assigned(FRequest) then Result := FRequest else Result := Self;
+end;
+
+function TFDAIRequest.ConfiguredEnvironment: TFDAIEnvironment;
 begin
   if FEnvironment = nil then raise EConvertError.Create('Assign an AI environment first');
-  Base := ExcludeTrailingPathDelimiter(Trim(FEnvironment.BaseURL));
-  Result := Post(Base + '/chat/completions', FEnvironment.Model, FEnvironment.ResolveKey,
-    Prompt, Attachments);
+  Result := FEnvironment;
+end;
+
+function TFDAIRequest.PrepareChat(const Prompt: string; Attachments: TFDAIAttachments;
+  Streaming: Boolean): NSMutableURLRequest;
+var Config: TFDAIEnvironment;
+begin
+  Config := ConfiguredEnvironment;
+  Result := BuildChatRequest(ExcludeTrailingPathDelimiter(Trim(Config.BaseURL)) +
+    '/chat/completions', Config.Model, Config.ResolveKey, Prompt, Attachments, Streaming);
+end;
+
+function TFDAIRequest.PrepareJSON(const Address, Payload: string): NSMutableURLRequest;
+begin
+  Result := BuildJSONRequest(Address, ConfiguredEnvironment.ResolveKey, Payload, False);
+end;
+
+function TFDAIRequest.SendConfigured(const Prompt: string; Attachments: TFDAIAttachments): string;
+var Pool: NSAutoreleasePool; Data: NSData;
+begin
+  Pool := NSAutoreleasePool.alloc.init;
+  try
+    Data := FetchBytes(PrepareChat(Prompt, Attachments, False));
+    SetString(Result, PAnsiChar(Data.bytes), Data.length);
+  finally
+    Pool.drain;
+  end;
 end;
 
 constructor TFDAIRequest.Create(AOwner: TComponent);

@@ -15,4 +15,15 @@ object AipreviewWindow: TAipreviewLayout
   object LayoutPlayer: TFDMediaPlayer
     Align = alClient
   end
+  object Environment: TFDAIEnvironment
+    BaseURL = 'https://zenmux.ai/api/v1'
+    Model = 'google/gemini-4-neon'
+    Left = 32
+    Top = 220
+  end
+  object Request: TFDAIRequest
+    Environment = Environment
+    Left = 152
+    Top = 220
+  end
 end

@@ -1,9 +1,11 @@
 unit demochatlayout;
 {$mode objfpc}{$H+}
 interface
-uses Forms, StdCtrls, ExtCtrls, FDMedia, FDMarkdown;
+uses Forms, StdCtrls, ExtCtrls, FDMedia, FDMarkdown, FDAI;
 type
   TDemoChatLayout = class(TForm)
+    Environment: TFDAIEnvironment;
+    Request: TFDAIRequest;
     LayoutBaseEdit: TEdit;
     LayoutKeyEdit: TEdit;
     LayoutBar: TPanel;

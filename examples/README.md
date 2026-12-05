@@ -6,6 +6,8 @@
 
 在安装后的 ComponentKit 目录中打开 catalog.html，可按组件名查到项目、窗体源码和依赖包。源码工作区执行 setup.command 后，对应索引位于 .tools/component-catalog.html。
 
+AI 样例的设计窗体均包含 Environment 和 Request。将 Request.Environment 连到 Environment，同一应用中的流式、生图和工具调用组件通过各自的 Request 属性复用它。多窗体应用可在共享数据模块放置这一组控件。离线预览直接加载随附数据。
+
 | 项目 | 操作和预期结果 |
 | --- | --- |
 | examples/ai-tool-data/tooldata.lpi | 从需求生成模拟 CSV，由本地程序计算统计量并绘制柱状图。 |

@@ -1,6 +1,6 @@
 program KittenArt;
 {$mode objfpc}{$H+}
-uses cthreads, Math, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
+uses cthreads, FDCocoaFloat, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
   Dialogs, Graphics, FDAI, FDImageGen, FDMedia, kittenartlayout;
 
 type
@@ -32,6 +32,7 @@ type
 
 procedure TImageJob.Execute;
 begin
+  PrepareCocoaThread;
   try
     Location := Generator.Generate(Prompt);
   except
@@ -45,12 +46,12 @@ var Folder: string;
 begin
   inherited Create(AOwner);
 
-  Config := TFDAIEnvironment.Create(Self);
+  Config := Request.ConfiguredEnvironment;
   GenerateButton := LayoutGenerateButton;
   GenerateButton.OnClick := @StartJob;
   PromptEdit := LayoutPromptEdit;
   Generator := TFDOpenAIFlare.Create(Self);
-  Generator.Environment := Config;
+  Generator.Request := Request;
   Generator.Model := 'openai/gpt-image-2.5-flare';
   SaveButton := LayoutSaveButton;
   SaveButton.Enabled := False;
@@ -145,10 +146,6 @@ end;
 
 var Studio: TStudio;
 begin
-  { Metal rendering queues inherit the Cocoa main thread's floating-point mask. }
-  {$if defined(DARWIN) and defined(CPUAARCH64)}
-  SetExceptionMask([Low(TFPUException)..High(TFPUException)]);
-  {$endif}
   Application.Initialize;
   try
     Application.CreateForm(TStudio, Studio);

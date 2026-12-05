@@ -27,7 +27,7 @@ var Bar: TPanel; ProbeKey: string;
 begin
   inherited Create(AOwner);
 
-  Config := TFDAIEnvironment.Create(Self);
+  Config := Request.ConfiguredEnvironment;
   ExpectTest := (ParamCount > 0) and (ParamStr(1) = '--probe');
   if ExpectTest and (ParamCount > 1) then begin
     Config.BaseURL := ParamStr(2);
@@ -42,7 +42,7 @@ begin
   KeyEdit := LayoutKeyEdit;
 
   Stream := TFDAIStream.Create(Self);
-  Stream.Environment := Config;
+  Stream.Request := Request;
   Stream.OnDelta := @Chunk;
   Stream.OnComplete := @Complete;
   Stream.OnError := @Failed;

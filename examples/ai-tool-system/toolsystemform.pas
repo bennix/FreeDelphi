@@ -1,9 +1,11 @@
 unit toolsystemform;
 {$mode objfpc}{$H+}
 interface
-uses Classes, Forms, StdCtrls, ToolDemo;
+uses Classes, Forms, StdCtrls, ToolDemo, FDAI;
 type
   TSystemForm = class(TForm)
+    Environment: TFDAIEnvironment;
+    Request: TFDAIRequest;
     KeyEdit, BaseEdit, ModelEdit, PromptEdit: TEdit;
     RunButton, OpenButton: TButton;
     Output: TMemo;
@@ -22,6 +24,8 @@ uses ToolWork;
 procedure TSystemForm.FormCreate(Sender: TObject);
 begin
   Controller := TToolController.Create(Self);
+  BaseEdit.Text := Environment.BaseURL;
+  ModelEdit.Text := Environment.Model;
 end;
 
 procedure TSystemForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
@@ -31,7 +35,7 @@ end;
 
 procedure TSystemForm.RunClick(Sender: TObject);
 begin
-  Controller.Start(dkSystem, KeyEdit.Text, BaseEdit.Text, ModelEdit.Text,
+  Controller.Start(Request, dkSystem, KeyEdit.Text, BaseEdit.Text, ModelEdit.Text,
     PromptEdit.Text, RunButton, OpenButton, Output);
 end;
 

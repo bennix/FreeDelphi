@@ -22,7 +22,7 @@ type
     property OnExecute: TFDToolEvent read FOnExecute write FOnExecute;
   end;
 
-  TFDAIToolSession = class(TFDAIRequest)
+  TFDAIToolSession = class(TFDAIBoundRequest)
   private
     FTools: TList;
     FMaxRounds: Integer;
@@ -125,23 +125,24 @@ var Body, Message, Call: TJSONObject;
     Raw, ID, ToolName: string;
     Round, I: Integer;
     Seen: TStringList;
+    Config: TFDAIEnvironment;
 begin
-  if Environment=nil then raise EConvertError.Create('Assign an AI environment');
+  Config := Transport.ConfiguredEnvironment;
   if FMaxRounds<1 then raise ERangeError.Create('MaxRounds must be positive');
   Pool := NSAutoreleasePool.alloc.init;
   Body := TJSONObject.Create;
   Seen := TStringList.Create;
   try
     Seen.CaseSensitive := True;
-    Body.Add('model',Environment.Model);
+    Body.Add('model',Config.Model);
     Messages := TJSONArray.Create;
     Body.Add('messages',Messages);
     Messages.Add(TJSONObject.Create(['role','user','content',Prompt]));
     Tools := Definitions;
     if Tools.Count>0 then Body.Add('tools',Tools) else Tools.Free;
     for Round := 0 to FMaxRounds do begin
-      Data := FetchBytes(BuildJSONRequest(ExcludeTrailingPathDelimiter(Environment.BaseURL) +
-        '/chat/completions',Environment.ResolveKey,Body.AsJSON,False));
+      Data := FetchBytes(Transport.PrepareJSON(ExcludeTrailingPathDelimiter(Trim(Config.BaseURL)) +
+        '/chat/completions',Body.AsJSON));
       SetString(Raw,PAnsiChar(Data.bytes),Data.length);
       Reply := GetJSON(NormalizedJSON(Raw));
       try

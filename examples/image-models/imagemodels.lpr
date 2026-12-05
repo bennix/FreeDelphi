@@ -1,6 +1,6 @@
 program ImageModels;
 {$mode objfpc}{$H+}
-uses cthreads, Math, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
+uses cthreads, FDCocoaFloat, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
   FDAI, FDImageGen, FDMedia, imagemodelslayout;
 
 type
@@ -29,6 +29,7 @@ type
 
 procedure TImageJob.Execute;
 begin
+  PrepareCocoaThread;
   try
     Location := Generator.Generate(Prompt);
   except
@@ -40,13 +41,13 @@ constructor TStudio.Create(AOwner: TComponent);
 var G: TFDImageGenerator;
   procedure AddModel(Generator: TFDImageGenerator);
   begin
-    Generator.Environment := Config;
+    Generator.Request := Request;
     Models.Items.AddObject(Generator.Model, Generator);
   end;
 begin
   inherited Create(AOwner);
 
-  Config := TFDAIEnvironment.Create(Self);
+  Config := Request.ConfiguredEnvironment;
   GenerateButton := LayoutGenerateButton;
   GenerateButton.OnClick := @StartJob;
   PromptEdit := LayoutPromptEdit;
@@ -122,10 +123,6 @@ end;
 
 var Studio: TStudio;
 begin
-  { Metal rendering queues inherit the Cocoa main thread's floating-point mask. }
-  {$if defined(DARWIN) and defined(CPUAARCH64)}
-  SetExceptionMask([Low(TFPUException)..High(TFPUException)]);
-  {$endif}
   Application.Initialize;
   try
     Application.CreateForm(TStudio, Studio);

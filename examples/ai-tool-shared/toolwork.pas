@@ -18,7 +18,8 @@ type
   protected
     procedure Execute; override;
   public
-    Key, BaseURL, Model, Prompt, Answer, Failure, Trace, Folder, Artifact: string;
+    Request: TFDAIRequest;
+    Prompt, Answer, Failure, Trace, Folder, Artifact: string;
     constructor Create(AKind: TDemoKind);
   end;
 implementation
@@ -166,15 +167,15 @@ end;
 
 procedure TToolWork.Execute;
 const Empty = '{"type":"object","properties":{},"additionalProperties":false}';
-var Env: TFDAIEnvironment; Session: TFDAIToolSession; ID: TGUID; Guide: string;
+var Session: TFDAIToolSession; ID: TGUID; Guide: string;
   procedure RegisterTool(const Name,Desc,Schema: string);
   var T: TFDAITool;
   begin
-    T := TFDAITool.Create(Env); T.ToolName:=Name; T.Description:=Desc;
+    T := TFDAITool.Create(Session); T.ToolName:=Name; T.Description:=Desc;
     T.Parameters:=Schema; T.OnExecute:=@Invoke; T.Session:=Session;
   end;
 begin
-  Env := TFDAIEnvironment.Create(nil);
+  Session := TFDAIToolSession.Create(nil);
   try
     try
       if Kind<>dkSystem then begin
@@ -185,8 +186,7 @@ begin
         Folder := Folder+'/'+GUIDToString(ID);
         if not CreateDir(Folder) then raise EInOutError.Create('Cannot create run folder');
       end;
-      Env.APIKey:=Key; Env.BaseURL:=BaseURL; Env.Model:=Model;
-      Session:=TFDAIToolSession.Create(Env); Session.Environment:=Env;
+      Session.Request := Request;
       case Kind of
         dkData: begin
           RegisterTool('create_dataset','Store synthetic labeled numeric values requested by the user.',
@@ -210,6 +210,6 @@ begin
       if (Trace='') or ((Kind<>dkSystem) and (Artifact='')) then
         raise EInvalidOp.Create('The model finished without producing the requested tool result. '+Answer);
     except on E:Exception do Failure:=E.Message end;
-  finally Rows.Free; Env.Free end;
+  finally Rows.Free; Session.Free end;
 end;
 end.
