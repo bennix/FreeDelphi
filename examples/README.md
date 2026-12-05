@@ -8,6 +8,9 @@
 
 | 项目 | 操作和预期结果 |
 | --- | --- |
+| examples/ai-tool-data/tooldata.lpi | 从需求生成模拟 CSV，由本地程序计算统计量并绘制柱状图。 |
+| examples/ai-tool-system/toolsystem.lpi | 运行本机系统查询，把实际输出回传给模型。 |
+| examples/ai-tool-pdf/toolpdf.lpi | 将需求生成的英文报告通过 pdfLaTeX 编译成 PDF。 |
 | examples/language-editor/languageeditor.lpi | 从下拉框切换 22 种高亮配置，编辑对应代码。Multi 样例在 HTML 内嵌 JavaScript。 |
 | examples/editor-tools/editortools.lpi | 在 Gutter 菜单切换五种边栏信息；在 Editor 菜单录制、回放输入，联动编辑选中的重复单词，或导出带高亮的 HTML。 |
 | examples/column-picker/columnpicker.lpi | 右击媒体目录的列标题，从菜单隐藏或重新显示格式列。 |

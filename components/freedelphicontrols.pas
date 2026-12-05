@@ -8,7 +8,7 @@ unit FreeDelphiControls;
 interface
 
 uses
-  FDMedia, FDAI, FDRegister, FDMarkdown, FDAIStream, FDImageGen, FDNetwork,
+  FDMedia, FDAI, FDRegister, FDMarkdown, FDAIStream, FDImageGen, FDNetwork, FDTools,
   LazarusPackageIntf;
 
 implementation

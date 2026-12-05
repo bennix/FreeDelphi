@@ -7,6 +7,8 @@ folder = Path(__file__).resolve().parent
 root = folder.parents[1]
 # Each silhouette identifies a function even on a monochrome display.
 icons = {
+    'TFDAITool': ('#a45618', '<path d="m4 20 9-9a6 6 0 0 1 6-8l-4 4 2 2 4-4a6 6 0 0 1-7 8l-8 9z"/>'),
+    'TFDAIToolSession': ('#006968', '<rect x="2" y="9" width="6" height="6" rx="1"/><path d="M8 12h4V5h4m-4 7v7h4"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>'),
     'TFDImageViewer': ('#287c59', '<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.3"/><path d="m4 17 5-5 3 3 4-5 4 6"/>'),
     'TFDMediaPlayer': ('#953f68', '<rect x="2" y="3" width="20" height="18" rx="3"/><path d="m10 8 6 4-6 4z M4 7h1m-1 5h1m-1 5h1m14-10h1m-1 5h1m-1 5h1"/>'),
     'TFDAIEnvironment': ('#386287', '<path d="M3 5h6m5 0h7M3 12h11m5 0h2M3 19h2m5 0h11"/><circle cx="11" cy="5" r="2.5"/><circle cx="16" cy="12" r="2.5"/><circle cx="8" cy="19" r="2.5"/>'),

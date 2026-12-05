@@ -60,6 +60,7 @@ type
 
 function BuildChatRequest(const Address, ModelName, APIKey, Prompt: string;
   Attachments: TFDAIAttachments; Streaming: Boolean): NSMutableURLRequest;
+function BuildJSONRequest(const Address, APIKey, Payload: string; Streaming: Boolean): NSMutableURLRequest;
 function NormalizedJSON(const Input: string): string;
 
 implementation
@@ -116,15 +117,11 @@ end;
 function BuildChatRequest(const Address, ModelName, APIKey, Prompt: string;
   Attachments: TFDAIAttachments; Streaming: Boolean): NSMutableURLRequest;
 var
-  URL: NSURL;
   Body: TJSONObject;
   Content: TJSONArray;
   Payload: string;
-  Request: NSMutableURLRequest;
 begin
   if Trim(ModelName) = '' then raise EConvertError.Create('A model is required');
-  URL := NSURL.URLWithString(NSString.stringWithUTF8String(PChar(Address)));
-  if (URL = nil) or (URL.host = nil) then raise EConvertError.Create('Invalid endpoint');
   if Assigned(Attachments) then Content := Attachments.MessageParts(Prompt)
   else Content := TJSONArray.Create([TJSONObject.Create(['type','text','text',Prompt])]);
   Body := TJSONObject.Create(['model', ModelName, 'stream', Streaming, 'messages',
@@ -134,6 +131,14 @@ begin
   finally
     Body.Free;
   end;
+  Result := BuildJSONRequest(Address, APIKey, Payload, Streaming);
+end;
+
+function BuildJSONRequest(const Address, APIKey, Payload: string; Streaming: Boolean): NSMutableURLRequest;
+var URL: NSURL; Request: NSMutableURLRequest;
+begin
+  URL := NSURL.URLWithString(NSString.stringWithUTF8String(PChar(Address)));
+  if (URL = nil) or (URL.host = nil) then raise EConvertError.Create('Invalid endpoint');
   Request := NSMutableURLRequest.requestWithURL(URL);
   Request.setTimeoutInterval(120);
   Request.setHTTPMethod(NSSTR('POST'));
