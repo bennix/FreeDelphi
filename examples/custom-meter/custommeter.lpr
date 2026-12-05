@@ -1,6 +1,6 @@
 program CustomMeter;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Classes, Controls, Graphics, LCLType, SysUtils, Math;
+uses Interfaces, Forms, Classes, Controls, Graphics, LCLType, SysUtils, Math, custommeterlayout;
 
 type
   TSwatch = class(TGraphicControl)
@@ -36,20 +36,19 @@ begin
   Key := 0;
 end;
 
-var Window: TForm; Picker: TLevelPicker; Tile: TSwatch; Key: Word;
+var Window: TCustommeterLayout; Picker: TLevelPicker; Tile: TSwatch; Key: Word;
 begin
   Application.Initialize;
-  Application.CreateForm(TForm, Window);
-  Window.Caption := 'FreeDelphi | Custom color meter';
-  Window.SetBounds(100, 100, 360, 180);
+  Application.CreateForm(TCustommeterLayout, Window);
+
   Tile := TSwatch.Create(Window);
-  Tile.Parent := Window;
+  Tile.Parent := Window.LayoutTile;
   Tile.Align := alClient;
   Tile.Level := 120;
   Picker := TLevelPicker.Create(Window);
-  Picker.Parent := Window;
-  Picker.Align := alTop;
-  Picker.Height := 42;
+  Picker.Parent := Window.LayoutPicker;
+  Picker.Align := alClient;
+
   Picker.TabStop := True;
   Picker.Swatch := Tile;
   Window.ActiveControl := Picker;

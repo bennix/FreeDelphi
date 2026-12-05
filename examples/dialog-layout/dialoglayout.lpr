@@ -1,34 +1,29 @@
 program DialogLayout;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, Classes, StdCtrls, SysUtils, IDEWindowIntf;
+uses Interfaces, Forms, Controls, Classes, StdCtrls, SysUtils, IDEWindowIntf, dialoglayoutpreviewlayout, dialoglayoutlayout;
 
 type
-  TPreview = class(TForm)
+  TPreview = class(TDialoglayoutPreviewLayout)
     constructor Create(AOwner: TComponent); override;
   end;
-  TLauncher = class(TForm)
+  TLauncher = class(TDialoglayoutLayout)
     constructor Create(AOwner: TComponent); override;
     procedure OpenPreview(Sender: TObject);
   end;
 
 constructor TPreview.Create(AOwner: TComponent);
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'Resize this preview, then close it';
-  SetBounds(140, 140, 360, 240);
+  inherited Create(AOwner);
+
   TIDEDialogLayoutStorage.Create(Self);
 end;
 
 constructor TLauncher.Create(AOwner: TComponent);
 var Button: TButton;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Dialog layout';
-  SetBounds(80, 80, 320, 120);
-  Button := TButton.Create(Self);
-  Button.Parent := Self;
-  Button.Align := alClient;
-  Button.Caption := 'Open preview';
+  inherited Create(AOwner);
+
+  Button := LayoutButton;
   Button.OnClick := @OpenPreview;
 end;
 

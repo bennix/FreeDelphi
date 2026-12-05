@@ -1,0 +1,10 @@
+object PatternWindow: TPatternLayout
+  Left = 100
+  Top = 100
+  Width = 620
+  Height = 400
+  Caption = 'FreeDelphi | Pixel pattern'
+  object LayoutScroller: TScrollBox
+    Align = alClient
+  end
+end

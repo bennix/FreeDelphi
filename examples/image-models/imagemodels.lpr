@@ -1,7 +1,7 @@
 program ImageModels;
 {$mode objfpc}{$H+}
 uses cthreads, Math, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
-  FDAI, FDImageGen, FDMedia;
+  FDAI, FDImageGen, FDMedia, imagemodelslayout;
 
 type
   TImageJob = class(TThread)
@@ -10,7 +10,7 @@ type
     Prompt, Location, Failure: string;
     procedure Execute; override;
   end;
-  TStudio = class(TForm)
+  TStudio = class(TImagemodelsLayout)
   private
     Config: TFDAIEnvironment;
     Models: TComboBox;
@@ -38,49 +38,30 @@ end;
 
 constructor TStudio.Create(AOwner: TComponent);
 var G: TFDImageGenerator;
-  function Edit(const Hint, Initial: string): TEdit;
-  begin
-    Result := TEdit.Create(Self);
-    Result.Parent := Self;
-    Result.Align := alTop;
-    Result.TextHint := Hint;
-    Result.Text := Initial;
-  end;
   procedure AddModel(Generator: TFDImageGenerator);
   begin
     Generator.Environment := Config;
     Models.Items.AddObject(Generator.Model, Generator);
   end;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | AI image models';
-  SetBounds(100,100,720,600);
+  inherited Create(AOwner);
+
   Config := TFDAIEnvironment.Create(Self);
-  GenerateButton := TButton.Create(Self);
-  GenerateButton.Parent := Self;
-  GenerateButton.Align := alTop;
-  GenerateButton.Caption := 'Generate image';
+  GenerateButton := LayoutGenerateButton;
   GenerateButton.OnClick := @StartJob;
-  PromptEdit := Edit('Image prompt', 'A small blue sailboat on a calm lake, flat illustration');
-  Models := TComboBox.Create(Self);
-  Models.Parent := Self;
-  Models.Align := alTop;
+  PromptEdit := LayoutPromptEdit;
+  Models := LayoutModels;
   Models.Style := csDropDownList;
   G := TFDOpenAIFlare.Create(Self);
   AddModel(G);
   AddModel(TFDGeminiNanoBanana.Create(Self));
   AddModel(TFDSeedreamFlash.Create(Self));
   Models.ItemIndex := 0;
-  BaseEdit := Edit('API Base URL', Config.BaseURL);
-  KeyEdit := Edit('Independent application API key', '');
-  KeyEdit.PasswordChar := '*';
-  Status := TLabel.Create(Self);
-  Status.Parent := Self;
-  Status.Align := alBottom;
-  Status.Caption := 'Enter the application API key and choose a model.';
-  Preview := TFDImageViewer.Create(Self);
-  Preview.Parent := Self;
-  Preview.Align := alClient;
+  BaseEdit := LayoutBaseEdit;
+  BaseEdit.Text := Config.BaseURL;
+  KeyEdit := LayoutKeyEdit;
+  Status := LayoutStatus;
+  Preview := LayoutPreview;
   OnCloseQuery := @CanCloseStudio;
 end;
 

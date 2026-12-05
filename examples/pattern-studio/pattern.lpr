@@ -1,16 +1,12 @@
 program Pattern;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, SysUtils, PatternFrame;
-var Window: TForm; Scroller: TScrollBox; Editor: TPatternEditor;
+uses Interfaces, Forms, Controls, SysUtils, PatternFrame, patternlayout;
+var Window: TPatternLayout; Scroller: TScrollBox; Editor: TPatternEditor;
 begin
   Application.Initialize;
-  Window := TForm.CreateNew(nil);
+  Window := TPatternLayout.Create(nil);
   try
-    Window.Caption := 'FreeDelphi | Pixel pattern';
-    Window.SetBounds(100, 100, 620, 400);
-    Scroller := TScrollBox.Create(Window);
-    Scroller.Parent := Window;
-    Scroller.Align := alClient;
+    Scroller := Window.LayoutScroller;
     Editor := TPatternEditor.Create(Window);
     Editor.Parent := Scroller;
     Editor.SetBounds(0, 0, 610, 360);

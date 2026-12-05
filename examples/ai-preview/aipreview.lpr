@@ -1,8 +1,8 @@
 program AIPreview;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, Classes, SysUtils, FDMedia, FDMarkdown, FDAI;
+uses Interfaces, Forms, Controls, Classes, SysUtils, FDMedia, FDMarkdown, FDAI, aipreviewlayout;
 var
-  Window: TForm;
+  Window: TAipreviewLayout;
   Markdown: TFDMarkdownView;
   Image: TFDImageViewer;
   Player: TFDMediaPlayer;
@@ -19,22 +19,12 @@ end;
 
 begin
   Application.Initialize;
-  Window := TForm.CreateNew(nil);
+  Window := TAipreviewLayout.Create(nil);
   Fixture := TStringList.Create;
   try
-    Window.Caption := 'FreeDelphi | AI response preview';
-    Window.SetBounds(120, 100, 800, 500);
-    Markdown := TFDMarkdownView.Create(Window);
-    Markdown.Parent := Window;
-    Markdown.Align := alTop;
-    Markdown.Height := 150;
-    Image := TFDImageViewer.Create(Window);
-    Image.Parent := Window;
-    Image.Align := alLeft;
-    Image.Width := 300;
-    Player := TFDMediaPlayer.Create(Window);
-    Player.Parent := Window;
-    Player.Align := alClient;
+    Markdown := Window.LayoutMarkdown;
+    Image := Window.LayoutImage;
+    Player := Window.LayoutPlayer;
     Response := TFDAIResponse.Create(Window);
     Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
     while (Folder <> '/') and not FileExists(Folder + '/response.json') do

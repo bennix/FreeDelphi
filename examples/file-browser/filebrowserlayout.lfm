@@ -1,0 +1,19 @@
+object FilebrowserWindow: TFilebrowserLayout
+  Left = 120
+  Top = 120
+  Width = 760
+  Height = 460
+  Caption = 'FreeDelphi | File browser'
+  object LayoutFolder: TDirectoryEdit
+    Align = alTop
+  end
+  object LayoutChosenFile: TFileNameEdit
+    Align = alBottom
+  end
+  object LayoutFilter: TFilterComboBox
+    Align = alTop
+  end
+  object LayoutSplit: TPairSplitter
+    Align = alClient
+  end
+end

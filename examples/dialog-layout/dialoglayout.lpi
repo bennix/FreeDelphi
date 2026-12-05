@@ -4,7 +4,9 @@
     <Version Value="12"/>
     <General><Title Value="Dialog Layout"/></General>
     <RequiredPackages Count="2"><Item1><PackageName Value="LCL"/></Item1><Item2><PackageName Value="IDEIntf"/></Item2></RequiredPackages>
-    <Units Count="1"><Unit0><Filename Value="dialoglayout.lpr"/><IsPartOfProject Value="True"/></Unit0></Units>
+    <Units Count="3"><Unit0><Filename Value="dialoglayout.lpr"/><IsPartOfProject Value="True"/></Unit0>  <Unit1><Filename Value="dialoglayoutpreviewlayout.pas"/><IsPartOfProject Value="True"/><ComponentName Value="DialoglayoutPreviewWindow"/><HasResources Value="True"/><ResourceBaseClass Value="Form"/><UnitName Value="dialoglayoutpreviewlayout"/></Unit1>
+      <Unit2><Filename Value="dialoglayoutlayout.pas"/><IsPartOfProject Value="True"/><ComponentName Value="DialoglayoutWindow"/><HasResources Value="True"/><ResourceBaseClass Value="Form"/><UnitName Value="dialoglayoutlayout"/></Unit2>
+    </Units>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>

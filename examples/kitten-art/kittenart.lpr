@@ -1,7 +1,7 @@
 program KittenArt;
 {$mode objfpc}{$H+}
 uses cthreads, Math, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
-  Dialogs, Graphics, FDAI, FDImageGen, FDMedia;
+  Dialogs, Graphics, FDAI, FDImageGen, FDMedia, kittenartlayout;
 
 type
   TImageJob = class(TThread)
@@ -10,7 +10,7 @@ type
     Prompt, Location, Failure: string;
     procedure Execute; override;
   end;
-  TStudio = class(TForm)
+  TStudio = class(TKittenartLayout)
   private
     Config: TFDAIEnvironment;
     Generator: TFDOpenAIFlare;
@@ -42,44 +42,24 @@ end;
 constructor TStudio.Create(AOwner: TComponent);
 var Folder: string;
 
-  function Edit(const Hint, Initial: string): TEdit;
-  begin
-    Result := TEdit.Create(Self);
-    Result.Parent := Self;
-    Result.Align := alTop;
-    Result.TextHint := Hint;
-    Result.Text := Initial;
-  end;
 begin
-  inherited CreateNew(AOwner);
-  Caption := '画一只小猫 · openai/gpt-image-2.5-flare';
-  SetBounds(100,100,720,600);
+  inherited Create(AOwner);
+
   Config := TFDAIEnvironment.Create(Self);
-  GenerateButton := TButton.Create(Self);
-  GenerateButton.Parent := Self;
-  GenerateButton.Align := alTop;
-  GenerateButton.Caption := '画一只小猫';
+  GenerateButton := LayoutGenerateButton;
   GenerateButton.OnClick := @StartJob;
-  PromptEdit := Edit('Image prompt', '画一只坐在窗台上的橘色小猫，柔和的自然光，画面中只有一只猫。');
+  PromptEdit := LayoutPromptEdit;
   Generator := TFDOpenAIFlare.Create(Self);
   Generator.Environment := Config;
   Generator.Model := 'openai/gpt-image-2.5-flare';
-  SaveButton := TButton.Create(Self);
-  SaveButton.Parent := Self;
-  SaveButton.Align := alBottom;
-  SaveButton.Caption := '保存小猫图片（PNG）';
+  SaveButton := LayoutSaveButton;
   SaveButton.Enabled := False;
   SaveButton.OnClick := @SaveImage;
-  BaseEdit := Edit('API Base URL', Config.BaseURL);
-  KeyEdit := Edit('Independent application API key', '');
-  KeyEdit.PasswordChar := '*';
-  Status := TLabel.Create(Self);
-  Status.Parent := Self;
-  Status.Align := alBottom;
-  Status.Caption := '输入应用自己的 ZenMux API Key 后点击绘图。';
-  Preview := TFDImageViewer.Create(Self);
-  Preview.Parent := Self;
-  Preview.Align := alClient;
+  BaseEdit := LayoutBaseEdit;
+  BaseEdit.Text := Config.BaseURL;
+  KeyEdit := LayoutKeyEdit;
+  Status := LayoutStatus;
+  Preview := LayoutPreview;
   Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
   while (Folder <> '/') and not FileExists(Folder + '/assets/kitten.png') do
     Folder := ExtractFileDir(Folder);

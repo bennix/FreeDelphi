@@ -1,0 +1,40 @@
+object ImagemodelsWindow: TImagemodelsLayout
+  Left = 100
+  Top = 100
+  Width = 720
+  Height = 600
+  Caption = 'FreeDelphi | AI image models'
+  object LayoutGenerateButton: TButton
+    Top = 140
+    Align = alTop
+    Caption = 'Generate image'
+  end
+  object LayoutModels: TComboBox
+    Top = 104
+    Align = alTop
+  end
+  object LayoutPromptEdit: TEdit
+    Align = alTop
+    Top = 70
+    TextHint = 'Image prompt'
+    Text = 'A small blue sailboat on a calm lake, flat illustration'
+  end
+  object LayoutBaseEdit: TEdit
+    Align = alTop
+    Top = 30
+    TextHint = 'API Base URL'
+  end
+  object LayoutKeyEdit: TEdit
+    Align = alTop
+    Top = 0
+    TextHint = 'Independent application API key'
+    PasswordChar = '*'
+  end
+  object LayoutStatus: TLabel
+    Align = alBottom
+    Caption = 'Enter the application API key and choose a model.'
+  end
+  object LayoutPreview: TFDImageViewer
+    Align = alClient
+  end
+end

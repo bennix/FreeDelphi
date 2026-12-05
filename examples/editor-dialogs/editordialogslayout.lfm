@@ -1,0 +1,14 @@
+object EditordialogsWindow: TEditordialogsLayout
+  Left = 120
+  Top = 120
+  Width = 620
+  Height = 400
+  Caption = 'FreeDelphi | Editor dialogs'
+  object LayoutBar: TPanel
+    Align = alTop
+    Height = 48
+  end
+  object LayoutMemo: TMemo
+    Align = alClient
+  end
+end

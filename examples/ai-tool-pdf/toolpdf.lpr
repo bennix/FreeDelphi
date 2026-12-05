@@ -1,6 +1,11 @@
 program toolpdf;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, ToolDemo, ToolWork;
+uses cthreads, Interfaces, Forms, toolpdfform, ToolDemo;
 begin
-  RunDemo(dkPDF,'LaTeX PDF report','Generate a short English PDF explaining the water cycle.');
+  Application.Initialize;
+  Application.CreateForm(TPdfForm, PdfForm);
+  if ParamStr(1) = '--probe' then begin
+    PdfForm.Show;
+    ProbeForm(PdfForm.KeyEdit, PdfForm.BaseEdit, PdfForm.RunButton, PdfForm.Output);
+  end else Application.Run;
 end.

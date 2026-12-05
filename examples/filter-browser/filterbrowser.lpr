@@ -1,9 +1,9 @@
 program FilterBrowser;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Classes, Controls, StdCtrls, ComCtrls, SysUtils,
-  ListFilterEdit, TreeFilterEdit, ExtendedNotebook;
+  ListFilterEdit, TreeFilterEdit, ExtendedNotebook, filterbrowserlayout;
 type
-  TBrowser = class(TForm)
+  TBrowser = class(TFilterbrowserLayout)
   private
     Tabs: TExtendedNotebook;
     List: TListBox;
@@ -19,12 +19,9 @@ type
 constructor TBrowser.Create(AOwner: TComponent);
 var Page: TTabSheet; Branch: TTreeFilterBranch; S: string;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Component finder';
-  SetBounds(150,150,520,380);
-  Tabs := TExtendedNotebook.Create(Self);
-  Tabs.Parent := Self;
-  Tabs.Align := alClient;
+  inherited Create(AOwner);
+
+  Tabs := LayoutTabs;
   Page := TTabSheet.Create(Self);
   Page.PageControl := Tabs;
   Page.Caption := 'List';

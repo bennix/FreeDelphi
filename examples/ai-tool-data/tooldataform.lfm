@@ -1,0 +1,79 @@
+object DataForm: TDataForm
+  Width = 680
+  Height = 490
+  ClientWidth = 680
+  ClientHeight = 490
+  Caption = 'Dataset and chart'
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnCloseQuery = FormCloseQuery
+  object KeyEdit: TEdit
+    Left = 12
+    Top = 12
+    Width = 656
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
+    TextHint = 'ZenMux API Key'
+    TabOrder = 0
+    PasswordChar = '*'
+  end
+  object BaseEdit: TEdit
+    Left = 12
+    Top = 46
+    Width = 656
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
+    TextHint = 'Base URL'
+    TabOrder = 1
+    Text = 'https://zenmux.ai/api/v1'
+  end
+  object ModelEdit: TEdit
+    Left = 12
+    Top = 80
+    Width = 656
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
+    TextHint = 'Model'
+    TabOrder = 2
+    Text = 'openai/gpt-6.2-sol'
+  end
+  object PromptEdit: TEdit
+    Left = 12
+    Top = 114
+    Width = 656
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
+    TextHint = 'Request'
+    TabOrder = 3
+    Text = '生成一组包含六个月份的模拟销售额，计算均值，绘制柱状图。'
+  end
+  object RunButton: TButton
+    Left = 12
+    Top = 150
+    Width = 110
+    Height = 28
+    Caption = 'Run / 运行'
+    OnClick = RunClick
+    TabOrder = 4
+  end
+  object OpenButton: TButton
+    Left = 132
+    Top = 150
+    Width = 180
+    Height = 28
+    Caption = 'Open result / 打开结果'
+    OnClick = OpenClick
+    TabOrder = 5
+    Enabled = False
+  end
+  object Output: TMemo
+    Left = 12
+    Top = 186
+    Width = 656
+    Height = 290
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssAutoBoth
+    TabOrder = 6
+  end
+end

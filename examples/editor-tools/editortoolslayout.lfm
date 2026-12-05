@@ -1,0 +1,10 @@
+object EditortoolsWindow: TEditortoolsLayout
+  Left = 100
+  Top = 100
+  Width = 700
+  Height = 420
+  Caption = 'FreeDelphi | Editor tools'
+  object LayoutEditor: TSynEdit
+    Align = alClient
+  end
+end

@@ -1,0 +1,18 @@
+object CustommeterWindow: TCustommeterLayout
+  Left = 100
+  Top = 100
+  Width = 360
+  Height = 180
+  Caption = 'FreeDelphi | Custom color meter'
+  object LayoutTile: TPanel
+    Align = alClient
+    BevelOuter = bvNone
+    Caption = ''
+  end
+  object LayoutPicker: TPanel
+    Align = alTop
+    Height = 42
+    BevelOuter = bvNone
+    Caption = ''
+  end
+end

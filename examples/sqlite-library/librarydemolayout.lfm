@@ -1,0 +1,48 @@
+object LibrarydemoWindow: TLibrarydemoLayout
+  Left = 100
+  Top = 100
+  Width = 820
+  Height = 540
+  Caption = 'FreeDelphi | SQLite Library'
+  object LayoutNavigator: TDBNavigator
+    Align = alTop
+  end
+  object LayoutDetails: TPanel
+    Align = alBottom
+    Height = 160
+    object LayoutTitleEdit: TDBEdit
+      Left = 12
+      Top = 30
+      Width = 244
+      Height = 28
+    end
+    object LayoutCategory: TDBLookupComboBox
+      Left = 272
+      Top = 30
+      Width = 172
+      Height = 28
+    end
+    object LayoutReviewed: TDBDateEdit
+      Left = 460
+      Top = 30
+      Width = 160
+      Height = 28
+    end
+    object LayoutInPrint: TDBCheckBox
+      Left = 12
+      Top = 85
+      Width = 180
+      Height = 26
+      Caption = 'In print'
+    end
+    object LayoutNotes: TDBMemo
+      Left = 272
+      Top = 85
+      Width = 348
+      Height = 62
+    end
+  end
+  object LayoutPages: TPageControl
+    Align = alClient
+  end
+end

@@ -1,0 +1,15 @@
+object HelpbrowserWindow: THelpbrowserLayout
+  Left = 120
+  Top = 120
+  Width = 600
+  Height = 340
+  Caption = 'FreeDelphi | Offline help'
+  object LayoutQuery: TEdit
+    Align = alTop
+    TextHint = 'Type a topic and choose Guide > Search topics'
+  end
+  object LayoutBody: TMemo
+    Align = alClient
+    ReadOnly = True
+  end
+end

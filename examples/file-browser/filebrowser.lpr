@@ -1,10 +1,10 @@
 program FileBrowser;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Classes, Controls, SysUtils, StdCtrls, EditBtn, FileCtrl,
-  ShellCtrls, ComCtrls, ExtCtrls, PairSplitter;
+  ShellCtrls, ComCtrls, ExtCtrls, PairSplitter, filebrowserlayout;
 
 type
-  TBrowser = class(TForm)
+  TBrowser = class(TFilebrowserLayout)
   private
     Folder: TDirectoryEdit;
     ChosenFile: TFileNameEdit;
@@ -22,24 +22,15 @@ type
 constructor TBrowser.Create(AOwner: TComponent);
 var Split: TPairSplitter; Base: string;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | File browser';
-  SetBounds(120, 120, 760, 460);
-  Folder := TDirectoryEdit.Create(Self);
-  Folder.Parent := Self;
-  Folder.Align := alTop;
+  inherited Create(AOwner);
+
+  Folder := LayoutFolder;
   Folder.DialogTitle := 'Choose the root folder';
-  ChosenFile := TFileNameEdit.Create(Self);
-  ChosenFile.Parent := Self;
-  ChosenFile.Align := alBottom;
+  ChosenFile := LayoutChosenFile;
   ChosenFile.DialogTitle := 'Locate a file';
-  Filter := TFilterComboBox.Create(Self);
-  Filter.Parent := Self;
-  Filter.Align := alTop;
+  Filter := LayoutFilter;
   Filter.Filter := 'All files|*|Text documents|*.txt|JSON documents|*.json';
-  Split := TPairSplitter.Create(Self);
-  Split.Parent := Self;
-  Split.Align := alClient;
+  Split := LayoutSplit;
   Tree := TShellTreeView.Create(Self);
   Tree.Parent := Split.Sides[0];
   Tree.Align := alClient;

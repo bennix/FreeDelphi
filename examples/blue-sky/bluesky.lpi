@@ -4,7 +4,8 @@
     <Version Value="12"/>
     <General><Title Value="Why is the sky blue?"/></General>
     <RequiredPackages Count="1"><Item1><PackageName Value="LCL"/></Item1></RequiredPackages>
-    <Units Count="1"><Unit0><Filename Value="bluesky.lpr"/><IsPartOfProject Value="True"/></Unit0></Units>
+    <Units Count="2"><Unit0><Filename Value="bluesky.lpr"/><IsPartOfProject Value="True"/></Unit0>  <Unit1><Filename Value="../ai-demo-shared/demochatlayout.pas"/><IsPartOfProject Value="True"/><ComponentName Value="DemoChatWindow"/><HasResources Value="True"/><ResourceBaseClass Value="Form"/><UnitName Value="demochatlayout"/></Unit1>
+    </Units>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>

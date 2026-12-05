@@ -1,8 +1,8 @@
 program TabNotes;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, StdCtrls, Classes, SysUtils, ExtendedTabControls;
+uses Interfaces, Forms, Controls, StdCtrls, Classes, SysUtils, ExtendedTabControls, tabnoteslayout;
 type
-  TNotes = class(TForm)
+  TNotes = class(TTabnotesLayout)
   private
     Tabs: TExtendedTabControl;
     AddButton: TExtendedTabToolButton;
@@ -16,12 +16,9 @@ type
 constructor TNotes.Create(AOwner: TComponent);
 var Toolbar: TExtendedTabToolbar;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Tabbed notes';
-  SetBounds(120,120,600,380);
-  Tabs := TExtendedTabControl.Create(Self);
-  Tabs.Parent := Self;
-  Tabs.Align := alClient;
+  inherited Create(AOwner);
+
+  Tabs := LayoutTabs;
   Tabs.ShowToolBar := tsRight;
   AddButton := TExtendedTabToolButton.Create(Self);
   AddButton.Caption := 'New note';

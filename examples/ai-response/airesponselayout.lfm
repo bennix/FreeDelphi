@@ -1,0 +1,11 @@
+object AiresponseWindow: TAiresponseLayout
+  Left = 120
+  Top = 100
+  Width = 560
+  Height = 300
+  Caption = 'FreeDelphi | AI Response'
+  object LayoutOutputView: TMemo
+    Align = alClient
+    ReadOnly = True
+  end
+end

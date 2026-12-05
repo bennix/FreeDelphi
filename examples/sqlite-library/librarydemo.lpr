@@ -1,10 +1,10 @@
 program LibraryDemo;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Classes, SysUtils, DB, SQLDB, SQLite3Conn,
-  Controls, DBCtrls, DBGrids, DBExtCtrls, StdCtrls, ExtCtrls, ComCtrls, Menus, DBActns;
+  Controls, DBCtrls, DBGrids, DBExtCtrls, StdCtrls, ExtCtrls, ComCtrls, Menus, DBActns, librarydemolayout;
 
 type
-  TLibraryWindow = class(TForm)
+  TLibraryWindow = class(TLibrarydemoLayout)
     procedure ReadCover(Sender: TObject; Stream: TStream; var Extension: string);
     procedure RunRecordAction(Sender: TObject);
     procedure UpdateRecordActions(Sender: TObject);
@@ -81,9 +81,8 @@ var
     L.SetBounds(X, Y, 130, 20);
   end;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | SQLite Library';
-  SetBounds(100, 100, 820, 540);
+  inherited Create(AOwner);
+
   Connection := TSQLite3Connection.Create(Self);
   Connection.DatabaseName := ':memory:';
   Transaction := TSQLTransaction.Create(Self);
@@ -136,53 +135,35 @@ begin
   AddCommand(TDataSetPost.Create(Self), 'Post');
   AddCommand(TDataSetDelete.Create(Self), 'Delete');
   AddCommand(TDataSetRefresh.Create(Self), 'Refresh');
-  Navigator := TDBNavigator.Create(Self);
-  Navigator.Parent := Self;
-  Navigator.Align := alTop;
+  Navigator := LayoutNavigator;
   Navigator.VisibleButtons := [nbFirst, nbPrior, nbNext, nbLast, nbEdit, nbPost, nbCancel];
   Navigator.DataSource := Source;
-  Details := TPanel.Create(Self);
-  Details.Parent := Self;
-  Details.Align := alBottom;
-  Details.Height := 160;
+  Details := LayoutDetails;
   FieldLabel('Book title', 12, 8);
   FieldLabel('Category', 272, 8);
   FieldLabel('Last reviewed', 460, 8);
-  TitleEdit := TDBEdit.Create(Self);
-  TitleEdit.Parent := Details;
-  TitleEdit.SetBounds(12, 30, 244, 28);
+  TitleEdit := LayoutTitleEdit;
   TitleEdit.DataSource := Source;
   TitleEdit.DataField := 'title';
-  Category := TDBLookupComboBox.Create(Self);
-  Category.Parent := Details;
-  Category.SetBounds(272, 30, 172, 28);
+  Category := LayoutCategory;
   Category.DataSource := Source;
   Category.DataField := 'category_id';
   Category.ListSource := CategorySource;
   Category.KeyField := 'id';
   Category.ListField := 'name';
-  Reviewed := TDBDateEdit.Create(Self);
-  Reviewed.Parent := Details;
-  Reviewed.SetBounds(460, 30, 160, 28);
+  Reviewed := LayoutReviewed;
   Reviewed.DataSource := Source;
   Reviewed.DataField := 'reviewed';
-  InPrint := TDBCheckBox.Create(Self);
-  InPrint.Parent := Details;
-  InPrint.SetBounds(12, 85, 180, 26);
-  InPrint.Caption := 'In print';
+  InPrint := LayoutInPrint;
   InPrint.DataSource := Source;
   InPrint.ValueChecked := 'Y';
   InPrint.ValueUnchecked := 'N';
   InPrint.DataField := 'in_print';
   FieldLabel('Reader notes', 272, 65);
-  Notes := TDBMemo.Create(Self);
-  Notes.Parent := Details;
-  Notes.SetBounds(272, 85, 348, 62);
+  Notes := LayoutNotes;
   Notes.DataSource := Source;
   Notes.DataField := 'notes';
-  Pages := TPageControl.Create(Self);
-  Pages.Parent := Self;
-  Pages.Align := alClient;
+  Pages := LayoutPages;
   Browse := TTabSheet.Create(Self);
   Browse.PageControl := Pages;
   Browse.Caption := 'Catalog';

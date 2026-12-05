@@ -1,0 +1,13 @@
+object LanguageeditorWindow: TLanguageeditorLayout
+  Left = 100
+  Top = 100
+  Width = 660
+  Height = 400
+  Caption = 'Language highlighter workshop'
+  object LayoutEditor: TSynEdit
+    Align = alClient
+  end
+  object LayoutChoice: TComboBox
+    Align = alTop
+  end
+end

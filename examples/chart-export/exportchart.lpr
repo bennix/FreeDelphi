@@ -1,9 +1,9 @@
 program ExportChart;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Controls, Classes, SysUtils, Graphics, ExtCtrls, StdCtrls,
-  LazNumEdit, SpinEx, CheckBoxThemed, DividerBevel, ShortPathEdit;
+  LazNumEdit, SpinEx, CheckBoxThemed, DividerBevel, ShortPathEdit, exportchartlayout;
 type
-  TChart = class(TForm)
+  TChart = class(TExportchartLayout)
   private
     SizeEdit: TLazIntegerEdit;
     Bars: TSpinEditEx;
@@ -32,58 +32,34 @@ var Divider: TDividerBevel; B: TButton;
     L.Caption := Value;
   end;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Chart export';
-  SetBounds(100,100,620,490);
+  inherited Create(AOwner);
+
   LabelAt('Width in pixels', 12);
   LabelAt('Number of bars', 160);
   LabelAt('Height scale', 308);
-  SizeEdit := TLazIntegerEdit.Create(Self);
-  SizeEdit.Parent := Self;
-  SizeEdit.SetBounds(12,34,134,28);
+  SizeEdit := LayoutSizeEdit;
   SizeEdit.MaxValue := 1024;
   SizeEdit.MinValue := 64;
   SizeEdit.Value := 480;
-  Bars := TSpinEditEx.Create(Self);
-  Bars.Parent := Self;
-  Bars.SetBounds(160,34,134,28);
+  Bars := LayoutBars;
   Bars.MaxValue := 20;
   Bars.MinValue := 1;
   Bars.Value := 8;
-  Scale := TFloatSpinEditEx.Create(Self);
-  Scale.Parent := Self;
-  Scale.SetBounds(308,34,134,28);
+  Scale := LayoutScale;
   Scale.MaxValue := 1;
   Scale.MinValue := 0.1;
   Scale.Increment := 0.1;
   Scale.Value := 0.8;
-  Guides := TCheckBoxThemed.Create(Self);
-  Guides.Parent := Self;
-  Guides.SetBounds(454,34,148,28);
-  Guides.Caption := 'Grid lines';
-  Divider := TDividerBevel.Create(Self);
-  Divider.Parent := Self;
-  Divider.SetBounds(12,85,590,22);
-  Divider.Caption := 'Chart preview';
-  Preview := TImage.Create(Self);
-  Preview.Parent := Self;
-  Preview.SetBounds(12,118,585,230);
-  Preview.Proportional := True;
-  Preview.Stretch := True;
-  Folder := TShortPathEdit.Create(Self);
-  Folder.Parent := Self;
-  Folder.SetBounds(12,365,420,30);
+  Guides := LayoutGuides;
+  Divider := LayoutDivider;
+  Preview := LayoutPreview;
+  Folder := LayoutFolder;
   Folder.Directory := GetTempDir;
   Folder.Text := Folder.Directory;
   Folder.OnAcceptDirectory := @AcceptFolder;
-  B := TButton.Create(Self);
-  B.Parent := Self;
-  B.SetBounds(450,365,142,30);
-  B.Caption := 'Export PNG';
+  B := LayoutB;
   B.OnClick := @Save;
-  Status := TLabel.Create(Self);
-  Status.Parent := Self;
-  Status.SetBounds(12,422,580,36);
+  Status := LayoutStatus;
   SizeEdit.OnChange := @Draw;
   Bars.OnChange := @Draw;
   Scale.OnChange := @Draw;

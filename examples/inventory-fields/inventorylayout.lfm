@@ -1,0 +1,11 @@
+object InventoryWindow: TInventoryLayout
+  Left = 100
+  Top = 100
+  Width = 820
+  Height = 580
+  Caption = 'FreeDelphi | Inventory field types'
+  object LayoutReport: TMemo
+    Align = alClient
+    ReadOnly = True
+  end
+end

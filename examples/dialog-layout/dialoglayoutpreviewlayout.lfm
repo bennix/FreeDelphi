@@ -1,0 +1,7 @@
+object DialoglayoutPreviewWindow: TDialoglayoutPreviewLayout
+  Left = 140
+  Top = 140
+  Width = 360
+  Height = 240
+  Caption = 'Resize this preview, then close it'
+end

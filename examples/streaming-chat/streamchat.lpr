@@ -1,10 +1,10 @@
 program StreamChat;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, SysUtils, Classes,
-  FDAI, FDAIStream, FDMarkdown;
+  FDAI, FDAIStream, FDMarkdown, streamchatlayout;
 
 type
-  TChat = class(TForm)
+  TChat = class(TStreamchatLayout)
   private
     Prompt, KeyEdit, BaseEdit: TEdit;
     Config: TFDAIEnvironment;
@@ -25,9 +25,8 @@ type
 constructor TChat.Create(AOwner: TComponent);
 var Bar: TPanel; ProbeKey: string;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Streaming Markdown';
-  SetBounds(120, 120, 720, 440);
+  inherited Create(AOwner);
+
   Config := TFDAIEnvironment.Create(Self);
   ExpectTest := (ParamCount > 0) and (ParamStr(1) = '--probe');
   if ExpectTest and (ParamCount > 1) then begin
@@ -37,41 +36,23 @@ begin
     ReadLn(ProbeKey);
     Config.APIKey := ProbeKey;
   end;
-  BaseEdit := TEdit.Create(Self);
-  BaseEdit.Parent := Self;
-  BaseEdit.Align := alTop;
+  BaseEdit := LayoutBaseEdit;
   BaseEdit.Text := Config.BaseURL;
-  BaseEdit.TextHint := 'API base URL';
-  KeyEdit := TEdit.Create(Self);
-  KeyEdit.Parent := Self;
-  KeyEdit.Align := alTop;
-  KeyEdit.PasswordChar := '*';
-  KeyEdit.TextHint := 'Application API key';
+
+  KeyEdit := LayoutKeyEdit;
+
   Stream := TFDAIStream.Create(Self);
   Stream.Environment := Config;
   Stream.OnDelta := @Chunk;
   Stream.OnComplete := @Complete;
   Stream.OnError := @Failed;
-  Bar := TPanel.Create(Self);
-  Bar.Parent := Self;
-  Bar.Align := alTop;
-  Bar.Height := 40;
-  Actions := TButton.Create(Self);
-  Actions.Parent := Bar;
-  Actions.Align := alRight;
-  Actions.Caption := 'Send';
+  Bar := LayoutBar;
+  Actions := LayoutActions;
   Actions.OnClick := @Toggle;
-  Prompt := TEdit.Create(Self);
-  Prompt.Parent := Bar;
-  Prompt.Align := alClient;
+  Prompt := LayoutPrompt;
   Prompt.Text := 'Give three short Markdown bullets about Object Pascal.';
-  Status := TLabel.Create(Self);
-  Status.Parent := Self;
-  Status.Align := alBottom;
-  Status.Caption := 'Ready';
-  View := TFDStreamingMarkdownView.Create(Self);
-  View.Parent := Self;
-  View.Align := alClient;
+  Status := LayoutStatus;
+  View := LayoutView;
 end;
 
 procedure TChat.Toggle(Sender: TObject);

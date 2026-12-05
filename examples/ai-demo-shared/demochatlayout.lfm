@@ -1,0 +1,38 @@
+object DemoChatWindow: TDemoChatLayout
+  Left = 120
+  Top = 120
+  Width = 720
+  Height = 440
+  Caption = 'FreeDelphi | AI chat'
+  object LayoutBaseEdit: TEdit
+    Align = alTop
+    TextHint = 'API base URL'
+  end
+  object LayoutKeyEdit: TEdit
+    Align = alTop
+    PasswordChar = '*'
+    TextHint = 'Application API key'
+  end
+  object LayoutBar: TPanel
+    Align = alTop
+    Height = 40
+    object LayoutActions: TButton
+      Align = alRight
+      Caption = 'Send'
+    end
+    object LayoutPrompt: TEdit
+      Align = alClient
+    end
+  end
+  object LayoutStatus: TLabel
+    Align = alBottom
+    Caption = 'Ready'
+  end
+  object LayoutPreview: TFDImageViewer
+    Align = alLeft
+    Width = 210
+  end
+  object LayoutView: TFDStreamingMarkdownView
+    Align = alClient
+  end
+end

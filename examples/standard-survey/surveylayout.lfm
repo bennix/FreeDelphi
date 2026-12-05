@@ -1,0 +1,47 @@
+object SurveyWindow: TSurveyLayout
+  Left = 120
+  Top = 120
+  Width = 520
+  Height = 380
+  Caption = 'FreeDelphi | Developer survey'
+  object LayoutHeader: TPanel
+    Align = alTop
+    Height = 164
+    object LayoutPrompt: TLabel
+      Left = 16
+      Top = 12
+      Width = 140
+      Height = 24
+      Caption = 'Your name'
+    end
+    object LayoutParticipant: TEdit
+      Left = 16
+      Top = 36
+      Width = 190
+      Height = 28
+    end
+    object LayoutLanguage: TComboBox
+      Left = 224
+      Top = 36
+      Width = 170
+      Height = 28
+    end
+    object LayoutNewsletter: TCheckBox
+      Left = 16
+      Top = 76
+      Width = 240
+      Height = 24
+      Caption = 'Subscribe to updates'
+    end
+    object LayoutSubmit: TButton
+      Left = 16
+      Top = 112
+      Width = 145
+      Height = 32
+      Caption = 'Add response'
+    end
+  end
+  object LayoutSubmissions: TListBox
+    Align = alClient
+  end
+end

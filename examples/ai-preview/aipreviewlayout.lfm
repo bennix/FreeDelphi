@@ -1,0 +1,18 @@
+object AipreviewWindow: TAipreviewLayout
+  Left = 120
+  Top = 100
+  Width = 800
+  Height = 500
+  Caption = 'FreeDelphi | AI response preview'
+  object LayoutMarkdown: TFDMarkdownView
+    Align = alTop
+    Height = 150
+  end
+  object LayoutImage: TFDImageViewer
+    Align = alLeft
+    Width = 300
+  end
+  object LayoutPlayer: TFDMediaPlayer
+    Align = alClient
+  end
+end

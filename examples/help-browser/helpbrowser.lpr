@@ -1,8 +1,8 @@
 program HelpBrowser;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, Classes, SysUtils, StdCtrls, ActnList, StdActns, Menus;
+uses Interfaces, Forms, Controls, Classes, SysUtils, StdCtrls, ActnList, StdActns, Menus, helpbrowserlayout;
 type
-  TGuide = class(TForm)
+  TGuide = class(THelpbrowserLayout)
   private
     Query: TEdit;
     Body: TMemo;
@@ -33,9 +33,8 @@ var Main: TMainMenu; Actions: TActionList;
     HelpMenu.Add(Item);
   end;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Offline help';
-  SetBounds(120,120,600,340);
+  inherited Create(AOwner);
+
   Main := TMainMenu.Create(Self);
   Menu := Main;
   Actions := TActionList.Create(Self);
@@ -47,15 +46,9 @@ begin
   AddHelp(THelpContextAction.Create(Self),'Help for this field');
   AddHelp(THelpOnHelp.Create(Self),'Using help');
   AddHelp(THelpAction.Create(Self),'About this guide');
-  Query := TEdit.Create(Self);
-  Query.Parent := Self;
-  Query.Align := alTop;
-  Query.TextHint := 'Type a topic and choose Guide > Search topics';
+  Query := LayoutQuery;
   Query.HelpKeyword := 'topic search';
-  Body := TMemo.Create(Self);
-  Body.Parent := Self;
-  Body.Align := alClient;
-  Body.ReadOnly := True;
+  Body := LayoutBody;
   HelpMenu.Items[0].Click;
 end;
 

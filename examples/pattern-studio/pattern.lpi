@@ -4,7 +4,8 @@
     <Version Value="12"/>
     <General><Title Value="Pixel Pattern"/></General>
     <RequiredPackages Count="1"><Item1><PackageName Value="LCL"/></Item1></RequiredPackages>
-    <Units Count="2"><Unit0><Filename Value="pattern.lpr"/><IsPartOfProject Value="True"/></Unit0><Unit1><Filename Value="patternframe.pas"/><IsPartOfProject Value="True"/><ComponentName Value="PatternEditor"/><HasResources Value="True"/><ResourceBaseClass Value="Frame"/></Unit1></Units>
+    <Units Count="3"><Unit0><Filename Value="pattern.lpr"/><IsPartOfProject Value="True"/></Unit0><Unit1><Filename Value="patternframe.pas"/><IsPartOfProject Value="True"/><ComponentName Value="PatternEditor"/><HasResources Value="True"/><ResourceBaseClass Value="Frame"/></Unit1>  <Unit2><Filename Value="patternlayout.pas"/><IsPartOfProject Value="True"/><ComponentName Value="PatternWindow"/><HasResources Value="True"/><ResourceBaseClass Value="Form"/><UnitName Value="patternlayout"/></Unit2>
+    </Units>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>

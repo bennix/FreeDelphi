@@ -1,0 +1,11 @@
+object WorkerResultForm: TWorkerResultForm
+  Width = 620
+  Height = 320
+  Position = poScreenCenter
+  Caption = 'FreeDelphi | Local worker'
+  object OutputView: TMemo
+    Align = alClient
+    ReadOnly = True
+    ScrollBars = ssAutoBoth
+  end
+end

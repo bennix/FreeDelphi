@@ -1,10 +1,10 @@
 program QueuedPreview;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Controls, Classes, SysUtils, StdCtrls, ExtCtrls,
-  LResources, Graphics, Arrow, JSONPropStorage;
+  LResources, Graphics, Arrow, JSONPropStorage, queuedpreviewlayout;
 
 type
-  TPreview = class(TForm)
+  TPreview = class(TQueuedpreviewLayout)
   private
     Entry: TEdit;
     Apply: TButton;
@@ -25,30 +25,21 @@ type
 constructor TPreview.Create(AOwner: TComponent);
 var Direction: TArrow; Folder: string;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Queued label preview';
-  SetBounds(120,120,640,240);
+  inherited Create(AOwner);
+
   if FindCmdLineSwitch('self-test') then Folder := GetTempDir + 'fd-preview-'+IntToStr(GetProcessID)
   else Folder := GetAppConfigDir(False);
   if not ForceDirectories(Folder) then raise EInOutError.Create(Folder);
   Store := TJSONPropStorage.Create(Self);
   Store.JsonFileName := IncludeTrailingPathDelimiter(Folder)+'preview.json';
   Store.RootObjectPath := 'Preview';
-  Entry := TEdit.Create(Self);
-  Entry.Parent := Self;
-  Entry.SetBounds(16,40,240,30);
+  Entry := LayoutEntry;
   Entry.Text := Store.ReadString('caption','Ready to preview');
-  Direction := TArrow.Create(Self);
-  Direction.Parent := Self;
+  Direction := LayoutDirection;
   Direction.ArrowType := atRight;
-  Direction.SetBounds(274,40,32,30);
-  ResultPanel := TPanel.Create(Self);
-  ResultPanel.Parent := Self;
-  ResultPanel.SetBounds(324,25,284,70);
-  Apply := TButton.Create(Self);
-  Apply.Parent := Self;
-  Apply.SetBounds(16,110,240,35);
-  Apply.Caption := 'Queue preview';
+
+  ResultPanel := LayoutResultPanel;
+  Apply := LayoutApply;
   Apply.OnClick := @Enqueue;
   Queue := TLazComponentQueue.Create(Self);
   Queue.OnFindComponentClass := @Resolve;

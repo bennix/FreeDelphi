@@ -1,10 +1,10 @@
 program EditorDialogs;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Controls, Classes, SysUtils, StdCtrls, ExtCtrls,
-  Dialogs, ExtDlgs, LazUTF8, Graphics;
+  Dialogs, ExtDlgs, LazUTF8, Graphics, editordialogslayout;
 
 type
-  TEditor = class(TForm)
+  TEditor = class(TEditordialogsLayout)
   private
     Memo: TMemo;
     FindBox: TFindDialog;
@@ -23,13 +23,9 @@ constructor TEditor.Create(AOwner: TComponent);
 const Captions: array[0..4] of string = ('Find', 'Replace', 'Insert date', 'Clear', 'Export PNG');
 var Bar: TPanel; B: TButton; I: Integer;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Editor dialogs';
-  SetBounds(120, 120, 620, 400);
-  Bar := TPanel.Create(Self);
-  Bar.Parent := Self;
-  Bar.Align := alTop;
-  Bar.Height := 48;
+  inherited Create(AOwner);
+
+  Bar := LayoutBar;
   for I := Low(Captions) to High(Captions) do begin
     B := TButton.Create(Self);
     B.Parent := Bar;
@@ -38,9 +34,7 @@ begin
     B.Tag := I;
     B.OnClick := @Command;
   end;
-  Memo := TMemo.Create(Self);
-  Memo.Parent := Self;
-  Memo.Align := alClient;
+  Memo := LayoutMemo;
   Memo.Text := 'Find this note, replace a word, or insert a date.';
   FindBox := TFindDialog.Create(Self);
   FindBox.Options := [frDown, frMatchCase, frHideMatchCase, frHideWholeWord, frHideUpDown, frHideEntireScope];

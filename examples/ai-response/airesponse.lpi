@@ -4,7 +4,7 @@
     <Version Value="12"/>
     <General><Title Value="AI Response"/></General>
     <RequiredPackages Count="1"><Item1><PackageName Value="LCL"/></Item1></RequiredPackages>
-    <Units Count="1"><Unit0><Filename Value="airesponse.lpr"/><IsPartOfProject Value="True"/></Unit0></Units>
+    <Units Count="2"><Unit0><Filename Value="airesponse.lpr"/><IsPartOfProject Value="True"/></Unit0><Unit1><Filename Value="airesponselayout.pas"/><IsPartOfProject Value="True"/><ComponentName Value="AiresponseWindow"/><HasResources Value="True"/><ResourceBaseClass Value="Form"/><UnitName Value="airesponselayout"/></Unit1></Units>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>

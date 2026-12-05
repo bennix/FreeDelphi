@@ -1,10 +1,10 @@
 program Datasets;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Controls, Classes, SysUtils, ComCtrls, DBGrids,
-  DB, BufDataset, CSVDataset, FPJSONDataset, FPJSON, JSONParser;
+  DB, BufDataset, CSVDataset, FPJSONDataset, FPJSON, JSONParser, datasetslayout;
 
 type
-  TLibrary = class(TForm)
+  TLibrary = class(TDatasetsLayout)
   private
     Pages: TPageControl;
     procedure AddPage(const CaptionText: string; Data: TDataSet);
@@ -49,12 +49,9 @@ var
   Input: TFileStream;
   Folder: string;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Library datasets';
-  SetBounds(100, 100, 700, 360);
-  Pages := TPageControl.Create(Self);
-  Pages.Parent := Self;
-  Pages.Align := alClient;
+  inherited Create(AOwner);
+
+  Pages := LayoutPages;
   Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
   while (Folder <> '/') and not FileExists(Folder + '/books.csv') do
     Folder := ExtractFileDir(Folder);

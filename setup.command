@@ -42,12 +42,17 @@ if [[ ! -x "$ide/lazarus" || ! -x "$ide/lazbuild" || ! -e "$ide/.freedelphi" ||
   touch "$ide/.freedelphi"
 fi
 # Link the design-time package into the IDE so the palette is available at startup.
-controls_stamp="$ide/.freedelphi-controls"
+controls_stamp="$ide/.freedelphi-example-design-packages"
 controls_package="$PWD/../components/freedelphicontrols.lpk"
-if [[ ! -e "$controls_stamp" || "$ide/.freedelphi" -nt "$controls_stamp" ]] ||
+if [[ ! -e "$controls_stamp" || "$ide/.freedelphi" -nt "$controls_stamp" || ../setup.command -nt "$controls_stamp" ]] ||
    [[ -n "$(find ../components -maxdepth 1 -type f -newer "$controls_stamp" -print -quit)" ]]; then
   "$ide/lazbuild" "--pcp=$PWD/profile" "--lazarusdir=$PWD/$ide" "--compiler=$compiler" \
-    --widgetset=cocoa --add-package --build-ide= "$controls_package"
+    --widgetset=cocoa --add-package --build-ide= "$controls_package" \
+    "$PWD/$ide/components/tachart/tachartlazaruspkg.lpk" \
+    "$PWD/$ide/components/rtticontrols/runtimetypeinfocontrols.lpk" \
+    "$PWD/$ide/components/lazcontrols/design/lazcontroldsgn.lpk" \
+    "$PWD/$ide/components/virtualtreeview/laz.virtualtreeview_package.lpk" \
+    "$PWD/$ide/components/printers/design/printers4lazide.lpk"
   touch "$controls_stamp"
 fi
 # Repair a missing profile link even when the IDE binary is already current.

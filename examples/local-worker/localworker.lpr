@@ -1,7 +1,7 @@
 program LocalWorker;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Classes, SysUtils, SimpleIPC, Process, UTF8Process, AsyncProcess,
-  XMLConf, EventLog;
+  XMLConf, EventLog, WorkerForm;
 
 procedure Worker(const Channel, Instance: string);
 var Client: TSimpleIPCClient;
@@ -17,7 +17,7 @@ begin
   end;
 end;
 
-procedure RunExample;
+procedure RunExample(Window: TWorkerResultForm);
 var
   Server: TSimpleIPCServer;
   Background: TAsyncProcess;
@@ -83,6 +83,7 @@ begin
       if (ShowResult.ExitStatus <> 0) or (Pos(Report, Text) = 0) then
         raise Exception.Create('Status XML is missing the worker result');
       WriteLn(Text);
+      if Assigned(Window) then Window.OutputView.Text := Text + LineEnding + Folder;
     finally
       Free;
     end;
@@ -97,12 +98,18 @@ begin
   end;
 end;
 
+var Window: TWorkerResultForm;
 begin
   if (ParamCount = 3) and (ParamStr(1) = '--worker') then Worker(ParamStr(2), ParamStr(3))
   else begin
     Application.Initialize;
     try
-      RunExample;
+      if (ParamCount = 1) and (ParamStr(1) = '--self-test') then RunExample(nil)
+      else begin
+        Application.CreateForm(TWorkerResultForm, Window);
+        RunExample(Window);
+        Application.Run;
+      end;
     except
       on E: Exception do begin
         WriteLn(StdErr, E.Message);

@@ -1,0 +1,10 @@
+object FilterbrowserWindow: TFilterbrowserLayout
+  Left = 150
+  Top = 150
+  Width = 520
+  Height = 380
+  Caption = 'FreeDelphi | Component finder'
+  object LayoutTabs: TExtendedNotebook
+    Align = alClient
+  end
+end

@@ -1,6 +1,11 @@
 program tooldata;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, ToolDemo, ToolWork;
+uses cthreads, Interfaces, Forms, tooldataform, ToolDemo;
 begin
-  RunDemo(dkData,'Dataset and chart','生成一组包含六个月份的模拟销售额，计算均值，绘制柱状图。');
+  Application.Initialize;
+  Application.CreateForm(TDataForm, DataForm);
+  if ParamStr(1) = '--probe' then begin
+    DataForm.Show;
+    ProbeForm(DataForm.KeyEdit, DataForm.BaseEdit, DataForm.RunButton, DataForm.Output);
+  end else Application.Run;
 end.

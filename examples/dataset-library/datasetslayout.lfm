@@ -1,0 +1,10 @@
+object DatasetsWindow: TDatasetsLayout
+  Left = 100
+  Top = 100
+  Width = 700
+  Height = 360
+  Caption = 'FreeDelphi | Library datasets'
+  object LayoutPages: TPageControl
+    Align = alClient
+  end
+end

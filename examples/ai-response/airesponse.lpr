@@ -1,6 +1,6 @@
 program AIResponse;
 {$mode objfpc}{$H+}
-uses cwstring, Interfaces, Forms, Controls, StdCtrls, SysUtils, Classes, fpjson, FDAI;
+uses cwstring, Interfaces, Forms, Controls, StdCtrls, SysUtils, Classes, fpjson, FDAI, airesponselayout;
 var
   Attachments: TFDAIAttachments;
   Response: TFDAIResponse;
@@ -10,7 +10,7 @@ var
   Folder, InputKey: string;
   PartCount: Integer;
   SelfTest: Boolean;
-  Window: TForm;
+  Window: TAiresponseLayout;
   OutputView: TMemo;
 begin
   SetMultiByteConversionCodePage(CP_UTF8);
@@ -61,14 +61,9 @@ begin
     if (Response.Markdown <> '## Media preview') or (Response.Images[0] <> 'frame.png') or
       (Response.Videos[0] <> 'motion.mp4') then raise Exception.Create('Response routing failed');
     Application.Initialize;
-    Window := TForm.CreateNew(nil);
+    Window := TAiresponseLayout.Create(nil);
     try
-      Window.Caption := 'FreeDelphi | AI Response';
-      Window.SetBounds(120, 100, 560, 300);
-      OutputView := TMemo.Create(Window);
-      OutputView.Parent := Window;
-      OutputView.Align := alClient;
-      OutputView.ReadOnly := True;
+      OutputView := Window.LayoutOutputView;
       OutputView.Lines.Add('Offline response / 离线响应');
       OutputView.Lines.Add('Request parts / 请求片段: ' + IntToStr(PartCount));
       OutputView.Lines.Add('');

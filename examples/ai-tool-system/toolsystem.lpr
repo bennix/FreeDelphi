@@ -1,6 +1,11 @@
 program toolsystem;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, ToolDemo, ToolWork;
+uses cthreads, Interfaces, Forms, toolsystemform, ToolDemo;
 begin
-  RunDemo(dkSystem,'System diagnostics','查询本机 macOS 版本和处理器架构，并列出两个实际返回值。');
+  Application.Initialize;
+  Application.CreateForm(TSystemForm, SystemForm);
+  if ParamStr(1) = '--probe' then begin
+    SystemForm.Show;
+    ProbeForm(SystemForm.KeyEdit, SystemForm.BaseEdit, SystemForm.RunButton, SystemForm.Output);
+  end else Application.Run;
 end.

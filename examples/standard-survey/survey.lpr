@@ -1,9 +1,9 @@
 program Survey;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils;
+uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils, surveylayout;
 
 type
-  TSurvey = class(TForm)
+  TSurvey = class(TSurveyLayout)
   private
     Participant: TEdit;
     Language: TComboBox;
@@ -20,40 +20,22 @@ var
   Header: TPanel;
   Prompt: TLabel;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Developer survey';
-  SetBounds(120, 120, 520, 380);
-  Header := TPanel.Create(Self);
-  Header.Parent := Self;
-  Header.Align := alTop;
-  Header.Height := 164;
-  Prompt := TLabel.Create(Self);
-  Prompt.Parent := Header;
-  Prompt.Caption := 'Your name';
-  Prompt.SetBounds(16, 12, 140, 24);
-  Participant := TEdit.Create(Self);
-  Participant.Parent := Header;
-  Participant.SetBounds(16, 36, 190, 28);
+  inherited Create(AOwner);
+
+  Header := LayoutHeader;
+  Prompt := LayoutPrompt;
+  Participant := LayoutParticipant;
   Prompt.FocusControl := Participant;
-  Language := TComboBox.Create(Self);
-  Language.Parent := Header;
+  Language := LayoutLanguage;
   Language.Style := csDropDownList;
-  Language.SetBounds(224, 36, 170, 28);
+
   Language.Items.Add('Object Pascal');
   Language.Items.Add('Swift');
   Language.ItemIndex := 0;
-  Newsletter := TCheckBox.Create(Self);
-  Newsletter.Parent := Header;
-  Newsletter.Caption := 'Subscribe to updates';
-  Newsletter.SetBounds(16, 76, 240, 24);
-  Submit := TButton.Create(Self);
-  Submit.Parent := Header;
-  Submit.Caption := 'Add response';
-  Submit.SetBounds(16, 112, 145, 32);
+  Newsletter := LayoutNewsletter;
+  Submit := LayoutSubmit;
   Submit.OnClick := @AddResponse;
-  Submissions := TListBox.Create(Self);
-  Submissions.Parent := Self;
-  Submissions.Align := alClient;
+  Submissions := LayoutSubmissions;
 end;
 
 procedure TSurvey.AddResponse(Sender: TObject);

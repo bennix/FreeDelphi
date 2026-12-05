@@ -3,10 +3,10 @@ program EditorTools;
 uses Interfaces, Forms, Controls, Classes, SysUtils, Menus, Dialogs, SynEdit,
   SynGutterBase, SynGutter, SynGutterLineNumber, SynGutterMarks, SynGutterChanges,
   SynGutterCodeFolding, SynHighlighterPas, SynExportHTML, SynMacroRecorder,
-  SynEditKeyCmds, SynPluginSyncroEdit, SynPopupMenu;
+  SynEditKeyCmds, SynPluginSyncroEdit, SynPopupMenu, editortoolslayout;
 
 type
-  TWorkshop = class(TForm)
+  TWorkshop = class(TEditortoolsLayout)
   private
     Editor: TSynEdit;
     Recorder: TSynMacroRecorder;
@@ -72,10 +72,9 @@ const Titles: array[0..4] of string = ('Record macro','Stop recording','Replay m
   'Edit matching words in selection','Export highlighted HTML');
 var Bar: TMainMenu; Tools, Item: TMenuItem; I: Integer;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Editor tools';
-  SetBounds(100,100,700,420);
-  Editor := TSynEdit.Create(Self); Editor.Parent := Self; Editor.Align := alClient;
+  inherited Create(AOwner);
+
+  Editor := LayoutEditor;
   Editor.Highlighter := TSynPasSyn.Create(Self);
   Editor.Text := 'begin'+LineEnding+'  value := value + 1;'+LineEnding+'end.';
   Editor.PopupMenu := TSynPopupMenu.Create(Self);

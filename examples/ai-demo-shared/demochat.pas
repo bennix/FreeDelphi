@@ -4,11 +4,11 @@ interface
 procedure RunDemo(const Title, Model, Question: string; WithImage: Boolean);
 implementation
 uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, SysUtils, Classes,
-  Dialogs, FDMedia, FDAI, FDAIStream, FDMarkdown;
+  Dialogs, FDMedia, FDAI, FDAIStream, FDMarkdown, demochatlayout;
 
 var DemoTitle, DemoModel, DemoQuestion: string; UseImage: Boolean;
 type
-  TChat = class(TForm)
+  TChat = class(TDemoChatLayout)
   private
     PictureFile: string;
     Preview: TFDImageViewer;
@@ -33,9 +33,9 @@ type
 constructor TChat.Create(AOwner: TComponent);
 var Bar: TPanel; Choose: TButton; ProbeKey, Folder, AssetName: string;
 begin
-  inherited CreateNew(AOwner);
+  inherited Create(AOwner);
   Caption := DemoTitle + ' · ' + DemoModel;
-  SetBounds(120, 120, 720, 440);
+
   Config := TFDAIEnvironment.Create(Self);
   Config.Model := DemoModel;
   ExpectTest := (ParamCount > 0) and (ParamStr(1) = '--probe');
@@ -45,38 +45,22 @@ begin
     if ParamCount > 1 then Config.BaseURL := ParamStr(2);
     if UseImage then PictureFile := ParamStr(3);
   end;
-  BaseEdit := TEdit.Create(Self);
-  BaseEdit.Parent := Self;
-  BaseEdit.Align := alTop;
+  BaseEdit := LayoutBaseEdit;
   BaseEdit.Text := Config.BaseURL;
-  BaseEdit.TextHint := 'API base URL';
-  KeyEdit := TEdit.Create(Self);
-  KeyEdit.Parent := Self;
-  KeyEdit.Align := alTop;
-  KeyEdit.PasswordChar := '*';
-  KeyEdit.TextHint := 'Application API key';
+
+  KeyEdit := LayoutKeyEdit;
+
   Stream := TFDAIStream.Create(Self);
   Stream.Environment := Config;
   Stream.OnDelta := @Chunk;
   Stream.OnComplete := @Complete;
   Stream.OnError := @Failed;
-  Bar := TPanel.Create(Self);
-  Bar.Parent := Self;
-  Bar.Align := alTop;
-  Bar.Height := 40;
-  Actions := TButton.Create(Self);
-  Actions.Parent := Bar;
-  Actions.Align := alRight;
-  Actions.Caption := 'Send';
+  Bar := LayoutBar;
+  Actions := LayoutActions;
   Actions.OnClick := @Toggle;
-  Prompt := TEdit.Create(Self);
-  Prompt.Parent := Bar;
-  Prompt.Align := alClient;
+  Prompt := LayoutPrompt;
   Prompt.Text := DemoQuestion;
-  Status := TLabel.Create(Self);
-  Status.Parent := Self;
-  Status.Align := alBottom;
-  Status.Caption := 'Ready';
+  Status := LayoutStatus;
   if UseImage then begin
     Choose := TButton.Create(Self);
     Choose.Parent := Self;
@@ -84,10 +68,7 @@ begin
     Choose.Caption := '选择小猫图片（PNG / JPEG）';
     Choose.OnClick := @ChoosePicture;
   end;
-  Preview := TFDImageViewer.Create(Self);
-  Preview.Parent := Self;
-  Preview.Align := alLeft;
-  Preview.Width := 210;
+  Preview := LayoutPreview;
   if UseImage then AssetName := 'kitten.jpg' else AssetName := 'daylight.jpg';
   if PictureFile = '' then begin
     Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
@@ -96,9 +77,7 @@ begin
     if Folder <> '/' then PictureFile := Folder+'/assets/'+AssetName;
   end;
   if PictureFile <> '' then Preview.LoadImage(PictureFile);
-  View := TFDStreamingMarkdownView.Create(Self);
-  View.Parent := Self;
-  View.Align := alClient;
+  View := LayoutView;
 end;
 
 procedure TChat.ChoosePicture(Sender: TObject);

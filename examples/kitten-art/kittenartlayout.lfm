@@ -1,0 +1,40 @@
+object KittenartWindow: TKittenartLayout
+  Left = 100
+  Top = 100
+  Width = 720
+  Height = 600
+  Caption = '画一只小猫 · openai/gpt-image-2.5-flare'
+  object LayoutGenerateButton: TButton
+    Top = 140
+    Align = alTop
+    Caption = '画一只小猫'
+  end
+  object LayoutSaveButton: TButton
+    Align = alBottom
+    Caption = '保存小猫图片（PNG）'
+  end
+  object LayoutPromptEdit: TEdit
+    Align = alTop
+    Top = 70
+    TextHint = 'Image prompt'
+    Text = '画一只坐在窗台上的橘色小猫，柔和的自然光，画面中只有一只猫。'
+  end
+  object LayoutBaseEdit: TEdit
+    Align = alTop
+    Top = 30
+    TextHint = 'API Base URL'
+  end
+  object LayoutKeyEdit: TEdit
+    Align = alTop
+    Top = 0
+    TextHint = 'Independent application API key'
+    PasswordChar = '*'
+  end
+  object LayoutStatus: TLabel
+    Align = alBottom
+    Caption = '输入应用自己的 ZenMux API Key 后点击绘图。'
+  end
+  object LayoutPreview: TFDImageViewer
+    Align = alClient
+  end
+end

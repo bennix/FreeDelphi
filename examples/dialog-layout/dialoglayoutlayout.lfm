@@ -1,0 +1,11 @@
+object DialoglayoutWindow: TDialoglayoutLayout
+  Left = 80
+  Top = 80
+  Width = 320
+  Height = 120
+  Caption = 'FreeDelphi | Dialog layout'
+  object LayoutButton: TButton
+    Align = alClient
+    Caption = 'Open preview'
+  end
+end

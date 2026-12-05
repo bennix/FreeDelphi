@@ -1,9 +1,9 @@
 program LanguageEditor;
 {$mode objfpc}{$H+}
 uses Interfaces, Forms, Classes, Controls, StdCtrls, SysUtils, SynEdit, SynEditHighlighter,
-  SynHighlighterAny, SynHighlighterBat, SynHighlighterCpp, SynHighlighterCss, SynHighlighterDiff, SynHighlighterHTML, SynHighlighterIni, SynHighlighterJava, SynHighlighterJScript, SynHighlighterLFM, SynHighlighterPas, SynHighlighterPerl, SynHighlighterPHP, SynHighlighterPo, SynHighlighterPython, SynHighlighterSQL, SynHighlighterTeX, synhighlighterunixshellscript, SynHighlighterVB, SynHighlighterXML, SynHighlighterMulti;
+  SynHighlighterAny, SynHighlighterBat, SynHighlighterCpp, SynHighlighterCss, SynHighlighterDiff, SynHighlighterHTML, SynHighlighterIni, SynHighlighterJava, SynHighlighterJScript, SynHighlighterLFM, SynHighlighterPas, SynHighlighterPerl, SynHighlighterPHP, SynHighlighterPo, SynHighlighterPython, SynHighlighterSQL, SynHighlighterTeX, synhighlighterunixshellscript, SynHighlighterVB, SynHighlighterXML, SynHighlighterMulti, languageeditorlayout;
 type
-  TWorkshop = class(TForm)
+  TWorkshop = class(TLanguageeditorLayout)
   private
     Choice: TComboBox;
     Editor: TSynEdit;
@@ -25,16 +25,11 @@ end;
 constructor TWorkshop.Create(AOwner: TComponent);
 var Mixed: TSynMultiSyn;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'Language highlighter workshop';
-  SetBounds(100,100,660,400);
+  inherited Create(AOwner);
+
   Samples := TStringList.Create;
-  Editor := TSynEdit.Create(Self);
-  Editor.Parent := Self;
-  Editor.Align := alClient;
-  Choice := TComboBox.Create(Self);
-  Choice.Parent := Self;
-  Choice.Align := alTop;
+  Editor := LayoutEditor;
+  Choice := LayoutChoice;
   Choice.Style := csDropDownList;
   Choice.OnChange := @SelectLanguage;
   AddLanguage('Any', TSynAnySyn.Create(Self), 'stage build');

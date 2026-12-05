@@ -1,7 +1,7 @@
 program Inventory;
 {$mode objfpc}{$H+}{$codepage utf8}
 uses Interfaces, Forms, Controls, Classes, SysUtils, DB, BufDataset, StdCtrls, FmtBCD,
-  Graphics, Variants;
+  Graphics, Variants, inventorylayout;
 
 type
   { FPC 3.2.2's TVariantField inherits a zero DataSize. TBufDataset uses
@@ -11,7 +11,7 @@ type
     function GetDataSize: Integer; override;
   end;
 
-  TInventory = class(TForm)
+  TInventory = class(TInventoryLayout)
   private
     Items: TBufDataset;
     Report: TMemo;
@@ -36,13 +36,9 @@ end;
 
 constructor TInventory.Create(AOwner: TComponent);
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'FreeDelphi | Inventory field types';
-  SetBounds(100,100,820,580);
-  Report := TMemo.Create(Self);
-  Report.Parent := Self;
-  Report.Align := alClient;
-  Report.ReadOnly := True;
+  inherited Create(AOwner);
+
+  Report := LayoutReport;
   Report.ScrollBars := ssAutoBoth;
   Items := TBufDataset.Create(Self);
   Bind(TAutoIncField.Create(Items), 'id');

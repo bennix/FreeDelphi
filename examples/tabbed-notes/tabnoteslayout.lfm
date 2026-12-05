@@ -1,0 +1,10 @@
+object TabnotesWindow: TTabnotesLayout
+  Left = 120
+  Top = 120
+  Width = 600
+  Height = 380
+  Caption = 'FreeDelphi | Tabbed notes'
+  object LayoutTabs: TExtendedTabControl
+    Align = alClient
+  end
+end

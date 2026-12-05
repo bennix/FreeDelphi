@@ -1,8 +1,8 @@
 program ColumnPicker;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Classes, Controls, SysUtils, Menus, laz.VirtualTrees, laz.VTHeaderPopup;
+uses Interfaces, Forms, Classes, Controls, SysUtils, Menus, laz.VirtualTrees, laz.VTHeaderPopup, columnpickerlayout;
 type
-  TCatalog = class(TForm)
+  TCatalog = class(TColumnpickerLayout)
   private
     Tree: TLazVirtualStringTree;
     ColumnMenu: TLazVTHeaderPopupMenu;
@@ -20,12 +20,9 @@ const
 constructor TCatalog.Create(AOwner: TComponent);
 var Title: string;
 begin
-  inherited CreateNew(AOwner);
-  Caption := 'Media catalog | Right-click a column heading';
-  SetBounds(100,100,520,310);
-  Tree := TLazVirtualStringTree.Create(Self);
-  Tree.Parent := Self;
-  Tree.Align := alClient;
+  inherited Create(AOwner);
+
+  Tree := LayoutTree;
   Tree.Header.Options := Tree.Header.Options + [hoVisible];
   for Title in Headers do
     with Tree.Header.Columns.Add do begin Text := Title; Width := 180 end;
