@@ -32,7 +32,7 @@
 | examples/sqlite-library/librarydemo.lpi | 切换图书后，在 Book details 页查看封面、作者、分类、印刷状态、装订、品相和日期。可用导航条编辑、提交或取消。项目创建内存 SQLite 图书表、分类表和封面 BLOB，展示 Data Controls 面板全部 15 个组件。每次启动重新载入样例数据。 |
 | examples/media-studio/mediastudio.lpi | 左侧显示 PNG，右侧播放配套的两秒有声 MP4，可用播放器控件暂停、继续和拖动进度。 |
 | examples/ai-preview/aipreview.lpi | 读取配套的多模态 JSON 响应，在同一个窗体中显示 Markdown、图片和有声短视频。可编辑 response.json，替换文本、图片或视频。 |
-| examples/ai-response/airesponse.lpi | 控制台样例读取 Pascal 文本和 PNG 附件，生成三个请求片段，并从配套模拟响应中分别读取 Markdown、图片地址和视频地址。无需 API Key。 |
+| examples/ai-response/airesponse.lpi | 按 F9 打开离线结果窗口，查看 Pascal 文本和 PNG 附件生成的请求片段数，以及模拟响应解析出的 Markdown、图片和视频地址。无需 API Key。 |
 
 组件包位于 components/freedelphicontrols.lpk。媒体样例采用 macOS 原生 AVKit。保留 components 和 examples 的相对位置，以便编译器找到组件源码。
 
