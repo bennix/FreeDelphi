@@ -70,3 +70,11 @@ cp -RL examples/counter/counter.app ~/Desktop/Counter.app
 在源码编辑器中按 **⌘I** 可手动呼出代码提示。AI 的窗体方案可以同时包含事件逻辑；应用方案时，FreeDelphi 会创建 Pascal 方法、写入实现并绑定控件事件。生成结果需编译验证。
 
 **IDE 选项 → 环境 → AI · ZenMux** 中可以查看组件知识库更新时间或立即更新。预置索引来自本机的组件面板、RTTI 和 CodeTools。打开 IDE 后会核对组件注册情况，并监测已索引源码与包含文件的修改。生成代码时会使用当前窗体、已安装组件清单及相关类的属性、事件类型和公开方法签名。
+
+## Official distribution territory and assumption of risk
+
+**Worldwide distribution excluding the European Economic Area (EEA).** The maintainer offers this non-commercial community release outside the EEA. The maintainer distributes this release free of charge, does not display advertisements in it, and does not collect or monetize users’ personal data in connection with its distribution. The EEA comprises the Member States of the European Union, Iceland, Liechtenstein and Norway. The maintainer does not offer official installers, system images, pre-built binaries, binary updates or support to persons located in the EEA. If you are located in the EEA, please do not download these materials from the maintainer’s official distribution channels.
+
+**Source code and future releases.** The license accompanying each version governs that version. For any future version expressly released under separate terms excluding the EEA, persons located in the EEA must not download, clone or compile the covered source code to the extent provided by those terms and permitted by applicable law. This notice preserves rights already granted, including rights under applicable open-source and third-party licenses.
+
+**Disclaimer and user responsibility.** To the fullest extent permitted by applicable law, the software and associated materials are provided “as is,” without warranty of any kind. Users assume the risks of their own acquisition, compilation, installation and use, and are responsible for complying with laws applicable to their conduct. Back up important data, isolate experimental workflows and verify automated output. To the fullest extent permitted by law, the maintainer disclaims liability for loss of data, damage to systems or other loss arising from such use. Mandatory statutory rights and liability that cannot lawfully be excluded remain unaffected.
