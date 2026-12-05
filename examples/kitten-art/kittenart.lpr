@@ -1,6 +1,6 @@
 program KittenArt;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
+uses cthreads, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
   Dialogs, Graphics, FDAI, FDImageGen, FDMedia;
 
 type
@@ -143,13 +143,21 @@ begin
 end;
 
 procedure TStudio.Probe;
-var Key: string; PNG: TPortableNetworkGraphic;
+var Key: string; PNG: TPortableNetworkGraphic; Deadline: QWord;
 begin
   ReadLn(Key);
-  Config.APIKey := Key;
-  if ParamCount > 2 then Config.BaseURL := ParamStr(3);
+  KeyEdit.Text := Key;
+  if ParamCount > 2 then BaseEdit.Text := ParamStr(3);
   if ParamCount > 3 then PromptEdit.Text := ParamStr(4);
-  Preview.LoadImage(Generator.Generate(PromptEdit.Text));
+  Show;
+  GenerateButton.Click;
+  Deadline := GetTickCount64 + 300000;
+  while Assigned(Job) and (GetTickCount64 < Deadline) do begin
+    Application.ProcessMessages;
+    Sleep(5);
+  end;
+  if Assigned(Job) or (Status.Caption <> Format('%d × %d', [Preview.Picture.Width, Preview.Picture.Height])) then
+    raise Exception.Create(Status.Caption);
   PNG := TPortableNetworkGraphic.Create;
   try PNG.Assign(Preview.Picture.Graphic); PNG.SaveToFile(ParamStr(2)) finally PNG.Free end;
   WriteLn(Generator.Model,' ',Preview.Picture.Width,'x',Preview.Picture.Height);

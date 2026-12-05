@@ -1,6 +1,6 @@
 program ImageModels;
 {$mode objfpc}{$H+}
-uses Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
+uses cthreads, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
   FDAI, FDImageGen, FDMedia;
 
 type
@@ -120,17 +120,23 @@ begin
 end;
 
 procedure TStudio.Probe;
-var I: Integer; Key, Location: string; Generator: TFDImageGenerator;
+var Key: string; Deadline: QWord;
 begin
-  I := StrToInt(ParamStr(2));
+  Models.ItemIndex := StrToInt(ParamStr(2));
   ReadLn(Key);
-  Config.APIKey := Key;
-  if ParamCount > 2 then Config.BaseURL := ParamStr(3);
-  Generator := TFDImageGenerator(Models.Items.Objects[I]);
-  Location := Generator.Generate(PromptEdit.Text);
-  Preview.LoadImage(Location);
-  if Preview.Picture.Width < 1 then raise Exception.Create('Empty image');
-  WriteLn(Generator.Model, ' ', Preview.Picture.Width, 'x', Preview.Picture.Height);
+  KeyEdit.Text := Key;
+  if ParamCount > 2 then BaseEdit.Text := ParamStr(3);
+  Show;
+  GenerateButton.Click;
+  Deadline := GetTickCount64 + 300000;
+  while Assigned(Job) and (GetTickCount64 < Deadline) do begin
+    Application.ProcessMessages;
+    Sleep(5);
+  end;
+  if Assigned(Job) then raise Exception.Create('Timed out waiting for image');
+  if not GenerateButton.Enabled or (Preview.Picture.Width < 1) then
+    raise Exception.Create(Status.Caption);
+  WriteLn(Models.Text, ' ', Preview.Picture.Width, 'x', Preview.Picture.Height);
 end;
 
 var Studio: TStudio;
