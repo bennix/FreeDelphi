@@ -28,10 +28,12 @@ var
   Owner: TComponent;
   Folder, StatusFile, Report: string;
   Deadline: QWord;
+  SelfTest: Boolean;
 begin
+  SelfTest := (ParamCount = 1) and (ParamStr(1) = '--self-test');
   Owner := TComponent.Create(nil);
   try
-    if FindCmdLineSwitch('self-test') then
+    if SelfTest then
       Folder := GetTempDir + 'freedelphi-worker-' + IntToStr(GetProcessID)
     else Folder := GetAppConfigDir(False);
     if not ForceDirectories(Folder) then raise EInOutError.Create(Folder);
@@ -84,7 +86,7 @@ begin
     finally
       Free;
     end;
-    if FindCmdLineSwitch('self-test') then begin
+    if SelfTest then begin
       Log.Active := False;
       DeleteFile(Log.FileName);
       DeleteFile(StatusFile);
