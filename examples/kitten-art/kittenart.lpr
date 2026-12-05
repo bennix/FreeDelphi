@@ -1,6 +1,6 @@
 program KittenArt;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
+uses cthreads, Math, Interfaces, Forms, Controls, StdCtrls, ExtCtrls, Classes, SysUtils,
   Dialogs, Graphics, FDAI, FDImageGen, FDMedia;
 
 type
@@ -165,6 +165,10 @@ end;
 
 var Studio: TStudio;
 begin
+  { Metal rendering queues inherit the Cocoa main thread's floating-point mask. }
+  {$if defined(DARWIN) and defined(CPUAARCH64)}
+  SetExceptionMask([Low(TFPUException)..High(TFPUException)]);
+  {$endif}
   Application.Initialize;
   try
     Application.CreateForm(TStudio, Studio);
