@@ -36,13 +36,11 @@ type
 
 implementation
 uses CocoaScrollers;
+{$linklib cmark-gfm}
 
-type
-  FDMarkdownAttributedString = objccategory external(NSAttributedString)
-    function initWithMarkdownString_options_baseURL_error(source: NSString;
-      options: id; baseURL: NSURL; error: NSErrorPtr): id;
-      message 'initWithMarkdownString:options:baseURL:error:';
-  end;
+function cmark_markdown_to_html(Source: PChar; Length: SizeUInt; Options: LongInt;
+  Extensions: Pointer): PChar; cdecl; external 'cmark-gfm';
+procedure FreeCBuffer(Buffer: Pointer); cdecl; external 'c' name 'free';
 
 constructor TFDStreamingMarkdownView.Create(AOwner: TComponent);
 begin
@@ -109,19 +107,52 @@ end;
 
 procedure TFDMarkdownView.Render;
 var Styled: NSAttributedString;
-    Failure: NSError;
+    Fragment: PChar;
+    HTML: string;
+    Data: NSData;
+    Storage: NSTextStorage;
+    Span: NSRange;
+    Style: NSParagraphStyle;
+    PlainList: NSMutableParagraphStyle;
+    Pos: NSUInteger;
 begin
   if FText = nil then Exit;
   if FMarkdown = '' then begin
     FText.setString(NSSTR(''));
     Exit;
   end;
-  Failure := nil;
-  Styled := NSAttributedString.alloc.initWithMarkdownString_options_baseURL_error(
-    NSString.stringWithUTF8String(PChar(FMarkdown)), nil, nil, @Failure);
+  Fragment := cmark_markdown_to_html(PChar(FMarkdown), Length(FMarkdown), 0, nil);
+  if Fragment = nil then raise EConvertError.Create('Unable to parse Markdown');
+  try
+    HTML := '<meta charset="utf-8"><style>body{font:14px -apple-system,sans-serif}' +
+      'pre,code{font-family:Menlo,monospace}</style>' + StrPas(Fragment);
+  finally
+    FreeCBuffer(Fragment);
+  end;
+  Data := NSData.dataWithBytes_length(PChar(HTML), Length(HTML));
+  Styled := NSAttributedString.alloc.initWithHTML_documentAttributes(Data, nil);
   if Styled = nil then raise EConvertError.Create('Unable to render Markdown');
   try
-    FText.textStorage.setAttributedString(Styled);
+    Storage := FText.textStorage;
+    Storage.beginEditing;
+    try
+      Storage.setAttributedString(Styled);
+      Pos := 0;
+      while Pos < Styled.length do begin
+        Style := NSParagraphStyle(Styled.attribute_atIndex_effectiveRange(
+          NSParagraphStyleAttributeName, Pos, @Span));
+        if (Style <> nil) and (Style.textLists.count > 0) then begin
+          { The HTML importer already includes each visible list marker. }
+          PlainList := NSMutableParagraphStyle(Style.mutableCopy);
+          PlainList.setTextLists(NSArray.array_);
+          Storage.addAttribute_value_range(NSParagraphStyleAttributeName, PlainList, Span);
+          PlainList.release;
+        end;
+        Pos := NSMaxRange(Span);
+      end;
+    finally
+      Storage.endEditing;
+    end;
   finally
     Styled.release;
   end;

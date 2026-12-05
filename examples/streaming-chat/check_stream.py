@@ -16,7 +16,7 @@ class Model(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
         self.wfile.write(b": heartbeat\r\n\r\n")
-        for token in ["## 示例\n\n", "**流", "式输出**"]:
+        for token in ["## 示例\n\n", "- **流", "式输出**\n- 第二项\n- 第三项"]:
             chunk = {"choices": [{"delta": {"content": token}}]}
             data = ("data: " + json.dumps(chunk, ensure_ascii=False) + "\r\n\r\n").encode()
             for index in range(0, len(data), 2):
@@ -34,4 +34,7 @@ with HTTPServer(("127.0.0.1", 0), Model) as server:
     assert run.returncode == 0, run.stderr
     assert "Rendered before completion" in run.stdout and "Updates: 3" in run.stdout
     assert "示例" in run.stdout and "流式输出" in run.stdout and "**" not in run.stdout
+    items = [line.strip() for line in run.stdout.splitlines() if "•" in line]
+    assert len(items) == 3 and all(text in line for text, line in
+                                   zip(["流式输出", "第二项", "第三项"], items)), run.stdout
     print(run.stdout.strip())
