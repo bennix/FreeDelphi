@@ -10,5 +10,6 @@
     <Version Value="11"/>
     <Target><Filename Value="lib/mediastudio"/></Target>
     <SearchPaths><OtherUnitFiles Value="../../components"/><UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/></SearchPaths>
+    <Linking><Debugging><DebugInfoType Value="dsDwarf2"/></Debugging></Linking>
   </CompilerOptions>
 </CONFIG>
