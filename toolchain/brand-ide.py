@@ -282,3 +282,32 @@ def cocoa_page_parent(text):
     return text.replace("  ndx := tv.tabView.exttabIndexOfTabViewItem(tv.tabPage);",
                         "  if tv.tabView <> nil then\n    ndx := tv.tabView.exttabIndexOfTabViewItem(tv.tabPage)\n  else ndx := -1;")
 update(root / "lcl/interfaces/cocoa/cocoawscomctrls.pas", cocoa_page_parent)
+
+# A raw PNG starts with bytes that look like a very large Pascal string length.
+# Probe the optional DBImage extension header before allocating or reading it.
+def safe_dbimage_header(text):
+    old = """    procedure ReadImageHeader;
+    begin
+      CurPos := s.Position;
+      try
+        GraphExt := s.ReadAnsiString;
+      except
+        s.Position := CurPos;
+        GraphExt := '';
+      end;
+      GraphExtToClass;"""
+    new = """    procedure ReadImageHeader;
+    var
+      ExtLen: LongInt;
+    begin
+      CurPos := s.Position;
+      GraphExt := '';
+      if s.Read(ExtLen, SizeOf(ExtLen)) = SizeOf(ExtLen) then
+        if (ExtLen > 0) and (ExtLen <= s.Size - s.Position) then
+        begin
+          SetLength(GraphExt, ExtLen);
+          if s.Read(GraphExt[1], ExtLen) <> ExtLen then GraphExt := '';
+        end;
+      GraphExtToClass;"""
+    return text.replace(old, new)
+update(root / "lcl/include/dbimage.inc", safe_dbimage_header)

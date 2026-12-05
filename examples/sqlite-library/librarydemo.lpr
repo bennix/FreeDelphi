@@ -5,10 +5,17 @@ uses Interfaces, Forms, Classes, SysUtils, DB, SQLDB, SQLite3Conn,
 
 type
   TLibraryWindow = class(TForm)
+    procedure ReadCover(Sender: TObject; Stream: TStream; var Extension: string);
     procedure RunRecordAction(Sender: TObject);
     procedure UpdateRecordActions(Sender: TObject);
     constructor Create(AOwner: TComponent); override;
   end;
+
+procedure TLibraryWindow.ReadCover(Sender: TObject; Stream: TStream; var Extension: string);
+begin
+  { Covers are raw image files. Let TPicture detect their format from byte zero. }
+  Extension := '';
+end;
 
 procedure TLibraryWindow.RunRecordAction(Sender: TObject);
 var Command: TDataSetAction;
@@ -196,6 +203,8 @@ begin
   Cover.Parent := RecordBox;
   Cover.SetBounds(12, 44, 180, 102);
   Cover.Stretch := True;
+  Cover.WriteHeader := False;
+  Cover.OnDBImageRead := @ReadCover;
   Cover.DataSource := Source;
   Cover.DataField := 'cover';
   FormatBox := TDBComboBox.Create(Self);
