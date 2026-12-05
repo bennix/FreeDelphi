@@ -70,3 +70,11 @@ cp -RL examples/counter/counter.app ~/Desktop/Counter.app
 在源码编辑器中按 **⌘I** 可手动呼出代码提示。AI 的窗体方案可以同时包含事件逻辑；应用方案时，FreeDelphi 会创建 Pascal 方法、写入实现并绑定控件事件。生成结果需编译验证。
 
 **IDE 选项 → 环境 → AI · ZenMux** 中可以查看组件知识库更新时间或立即更新。预置索引来自本机的组件面板、RTTI 和 CodeTools。打开 IDE 后会核对组件注册情况，并监测已索引源码与包含文件的修改。生成代码时会使用当前窗体、已安装组件清单及相关类的属性、事件类型和公开方法签名。
+
+## Notice for users in the European Union (EU)
+
+The maintainer offers this community release free of charge for education, research and personal experimentation. This describes the maintainer’s non-commercial distribution. Your rights to use, modify and redistribute the software are governed by the applicable licenses.
+
+Back up important files before running experimental workflows. Use copies of your data and review any permissions you grant. Where a feature runs commands, automates a browser or modifies a system, test it in an isolated environment first. Verify AI-generated output before acting on it. If you enable an external service, review which files, prompts or other data it receives.
+
+The software and any pre-built binaries are provided “as is” to the extent permitted by applicable law. Your mandatory rights under EU law remain unaffected.
