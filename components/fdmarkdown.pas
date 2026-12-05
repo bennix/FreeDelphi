@@ -35,6 +35,8 @@ type
   end;
 
 implementation
+uses CocoaScrollers;
+
 type
   FDMarkdownAttributedString = objccategory external(NSAttributedString)
     function initWithMarkdownString_options_baseURL_error(source: NSString;
@@ -78,17 +80,18 @@ procedure TFDMarkdownView.CreateWnd;
 var Host: NSView;
 begin
   inherited;
-  Host := NSView(Pointer(Handle));
+  Host := TCocoaManualScrollHost(Pointer(Handle)).lclContentView;
   FScroll := NSScrollView.alloc.initWithFrame(Host.bounds);
   FScroll.setHasVerticalScroller(True);
-  FScroll.setAutoresizingMask(NSViewWidthSizable or NSViewHeightSizable);
   FText := NSTextView.alloc.initWithFrame(FScroll.bounds);
+  FText.setVerticallyResizable(True);
   FText.setEditable(False);
   FText.setSelectable(True);
   FText.setAutoresizingMask(NSViewWidthSizable);
   FText.textContainer.setWidthTracksTextView(True);
   FScroll.setDocumentView(FText);
   Host.addSubview(FScroll);
+  FScroll.setAutoresizingMask(NSViewWidthSizable or NSViewHeightSizable);
   Render;
 end;
 
