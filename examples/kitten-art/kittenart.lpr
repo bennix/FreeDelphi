@@ -40,6 +40,7 @@ begin
 end;
 
 constructor TStudio.Create(AOwner: TComponent);
+var Folder: string;
 
   function Edit(const Hint, Initial: string): TEdit;
   begin
@@ -79,6 +80,14 @@ begin
   Preview := TFDImageViewer.Create(Self);
   Preview.Parent := Self;
   Preview.Align := alClient;
+  Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
+  while (Folder <> '/') and not FileExists(Folder + '/assets/kitten.png') do
+    Folder := ExtractFileDir(Folder);
+  if Folder <> '/' then begin
+    Preview.LoadImage(Folder + '/assets/kitten.png');
+    SaveButton.Enabled := True;
+    Status.Caption := '预览：模型生成的示例图。填写密钥后可重新绘制。';
+  end;
   OnCloseQuery := @CanCloseStudio;
 end;
 
@@ -139,6 +148,7 @@ begin
   ReadLn(Key);
   Config.APIKey := Key;
   if ParamCount > 2 then Config.BaseURL := ParamStr(3);
+  if ParamCount > 3 then PromptEdit.Text := ParamStr(4);
   Preview.LoadImage(Generator.Generate(PromptEdit.Text));
   PNG := TPortableNetworkGraphic.Create;
   try PNG.Assign(Preview.Picture.Graphic); PNG.SaveToFile(ParamStr(2)) finally PNG.Free end;

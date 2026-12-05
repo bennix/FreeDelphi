@@ -9,3 +9,5 @@
 | kitten-vision/kittenvision.lpi | 窗体预载第一例实际生成的小猫，也可选择自己的 PNG/JPEG。点击 Send，将图片与问题一起发送给 openai/gpt-6.1-sol，流式显示描述。 |
 
 每个应用独立接收 API Key 和 Base URL。默认地址为 https://zenmux.ai/api/v1。真实调用使用所填账号的额度。程序不保存输入的密钥。
+
+配图随工程离线提供：kitten-art/assets/kitten.png 是绘图模型的原图；kitten-vision/assets/kitten.jpg 是同一张图的上传版本；blue-sky/assets/daylight.jpg 是 AI 生成的日间蓝天配图，仅供观察。天空问答向模型发送文字问题。

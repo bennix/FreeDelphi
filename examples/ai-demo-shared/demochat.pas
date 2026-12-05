@@ -31,7 +31,7 @@ type
   end;
 
 constructor TChat.Create(AOwner: TComponent);
-var Bar: TPanel; Choose: TButton; ProbeKey, Folder: string;
+var Bar: TPanel; Choose: TButton; ProbeKey, Folder, AssetName: string;
 begin
   inherited CreateNew(AOwner);
   Caption := DemoTitle + ' · ' + DemoModel;
@@ -83,18 +83,19 @@ begin
     Choose.Align := alTop;
     Choose.Caption := '选择小猫图片（PNG / JPEG）';
     Choose.OnClick := @ChoosePicture;
-    Preview := TFDImageViewer.Create(Self);
-    Preview.Parent := Self;
-    Preview.Align := alLeft;
-    Preview.Width := 210;
-    if PictureFile = '' then begin
-      Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
-      while (Folder <> '/') and not FileExists(Folder+'/assets/kitten.jpg') do
-        Folder := ExtractFileDir(Folder);
-      if Folder <> '/' then PictureFile := Folder+'/assets/kitten.jpg';
-    end;
-    if PictureFile <> '' then Preview.LoadImage(PictureFile);
   end;
+  Preview := TFDImageViewer.Create(Self);
+  Preview.Parent := Self;
+  Preview.Align := alLeft;
+  Preview.Width := 210;
+  if UseImage then AssetName := 'kitten.jpg' else AssetName := 'daylight.jpg';
+  if PictureFile = '' then begin
+    Folder := ExtractFileDir(ExpandFileName(ParamStr(0)));
+    while (Folder <> '/') and not FileExists(Folder+'/assets/'+AssetName) do
+      Folder := ExtractFileDir(Folder);
+    if Folder <> '/' then PictureFile := Folder+'/assets/'+AssetName;
+  end;
+  if PictureFile <> '' then Preview.LoadImage(PictureFile);
   View := TFDStreamingMarkdownView.Create(Self);
   View.Parent := Self;
   View.Align := alClient;
