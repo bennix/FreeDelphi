@@ -31,7 +31,7 @@ type
   end;
 
 constructor TChat.Create(AOwner: TComponent);
-var Bar: TPanel; Choose: TButton; ProbeKey, Folder, AssetName: string;
+var Choose: TButton; ProbeKey, Folder, AssetName: string;
 begin
   inherited Create(AOwner);
   Config := Request.ConfiguredEnvironment;
@@ -53,7 +53,6 @@ begin
   Stream.OnDelta := @Chunk;
   Stream.OnComplete := @Complete;
   Stream.OnError := @Failed;
-  Bar := LayoutBar;
   Actions := LayoutActions;
   Actions.OnClick := @Toggle;
   Prompt := LayoutPrompt;
@@ -98,7 +97,7 @@ begin
     Stream.Cancel;
     View.Flush;
     Status.Caption := 'Stopped';
-    Actions.Caption := 'Send';
+    Actions.Caption := '发送 AI 请求';
     Exit;
   end;
   try
@@ -117,7 +116,7 @@ begin
       finally Attachments.Free end;
     end else Stream.Start(Prompt.Text);
     Status.Caption := 'Waiting';
-    Actions.Caption := 'Stop';
+    Actions.Caption := '停止生成';
   except
     on E: Exception do Failed(Self, E.Message);
   end;
@@ -134,14 +133,14 @@ procedure TChat.Complete(Sender: TObject);
 begin
   View.Flush;
   Status.Caption := 'Complete';
-  Actions.Caption := 'Send';
+  Actions.Caption := '发送 AI 请求';
   DidFinish := True;
 end;
 
 procedure TChat.Failed(Sender: TObject; const Reason: string);
 begin
   View.Flush;
-  Actions.Caption := 'Send';
+  Actions.Caption := '发送 AI 请求';
   Status.Caption := Reason;
   if ExpectTest then WriteLn(StdErr, Reason);
 end;
