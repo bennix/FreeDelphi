@@ -13,16 +13,15 @@ object StreamchatWindow: TStreamchatLayout
     PasswordChar = '*'
     TextHint = 'Application API key'
   end
-  object LayoutBar: TPanel
+  object LayoutPrompt: TEdit
+    Top = 60
     Align = alTop
-    Height = 40
-    object LayoutActions: TButton
-      Align = alRight
-      Caption = 'Send'
-    end
-    object LayoutPrompt: TEdit
-      Align = alClient
-    end
+  end
+  object LayoutActions: TButton
+    Top = 90
+    Height = 36
+    Align = alTop
+    Caption = '发送 AI 请求 / Send'
   end
   object LayoutStatus: TLabel
     Align = alBottom

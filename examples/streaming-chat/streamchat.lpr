@@ -23,7 +23,7 @@ type
   end;
 
 constructor TChat.Create(AOwner: TComponent);
-var Bar: TPanel; ProbeKey: string;
+var ProbeKey: string;
 begin
   inherited Create(AOwner);
 
@@ -46,7 +46,6 @@ begin
   Stream.OnDelta := @Chunk;
   Stream.OnComplete := @Complete;
   Stream.OnError := @Failed;
-  Bar := LayoutBar;
   Actions := LayoutActions;
   Actions.OnClick := @Toggle;
   Prompt := LayoutPrompt;
@@ -61,7 +60,7 @@ begin
     Stream.Cancel;
     View.Flush;
     Status.Caption := 'Stopped';
-    Actions.Caption := 'Send';
+    Actions.Caption := '发送 AI 请求 / Send';
     Exit;
   end;
   try
@@ -73,7 +72,7 @@ begin
     Updates := 0;
     Stream.Start(Prompt.Text);
     Status.Caption := 'Waiting';
-    Actions.Caption := 'Stop';
+    Actions.Caption := '停止生成 / Stop';
   except
     on E: Exception do Failed(Self, E.Message);
   end;
@@ -90,14 +89,14 @@ procedure TChat.Complete(Sender: TObject);
 begin
   View.Flush;
   Status.Caption := 'Complete';
-  Actions.Caption := 'Send';
+  Actions.Caption := '发送 AI 请求 / Send';
   DidFinish := True;
 end;
 
 procedure TChat.Failed(Sender: TObject; const Reason: string);
 begin
   View.Flush;
-  Actions.Caption := 'Send';
+  Actions.Caption := '发送 AI 请求 / Send';
   Status.Caption := Reason;
   if ExpectTest then WriteLn(StdErr, Reason);
 end;

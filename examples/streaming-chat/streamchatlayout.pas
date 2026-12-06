@@ -8,7 +8,6 @@ type
     Request: TFDAIRequest;
     LayoutBaseEdit: TEdit;
     LayoutKeyEdit: TEdit;
-    LayoutBar: TPanel;
     LayoutActions: TButton;
     LayoutPrompt: TEdit;
     LayoutStatus: TLabel;
