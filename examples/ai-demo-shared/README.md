@@ -4,7 +4,7 @@
 
 | 工程 | 默认操作 |
 | --- | --- |
-| kitten-art/kittenart.lpi | 输入应用自己的 API Key，点击「画一只小猫」。openai/gpt-image-2.5-flare 返回图片后，可保存为 PNG。 |
+| kitten-art/kittenart.lpi | 输入应用自己的 API Key，点击「画一只小猫」。openai/gpt-image-2.6-flare 返回图片后，可保存为 PNG。 |
 | blue-sky/bluesky.lpi | 点击 Send，openai/gpt-6.1-sol 回答「天空为什么是蓝的？」，Markdown 随回复逐段渲染。Stop 停止接收。 |
 | kitten-vision/kittenvision.lpi | 窗体预载第一例实际生成的小猫，也可选择自己的 PNG/JPEG。点击 Send，将图片与问题一起发送给 openai/gpt-6.1-sol，流式显示描述。 |
 

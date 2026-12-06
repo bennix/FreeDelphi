@@ -1,6 +1,6 @@
 program tooldata;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, Forms, tooldataform, ToolDemo;
+uses cthreads, FDCocoaFloat, Interfaces, Forms, tooldataform, ToolDemo;
 begin
   Application.Initialize;
   Application.CreateForm(TDataForm, DataForm);

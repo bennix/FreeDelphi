@@ -52,7 +52,7 @@ begin
   PromptEdit := LayoutPromptEdit;
   Generator := TFDOpenAIFlare.Create(Self);
   Generator.Request := Request;
-  Generator.Model := 'openai/gpt-image-2.5-flare';
+  Generator.Model := 'openai/gpt-image-2.6-flare';
   SaveButton := LayoutSaveButton;
   SaveButton.Enabled := False;
   SaveButton.OnClick := @SaveImage;

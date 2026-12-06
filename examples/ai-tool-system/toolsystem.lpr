@@ -1,6 +1,6 @@
 program toolsystem;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, Forms, toolsystemform, ToolDemo;
+uses cthreads, FDCocoaFloat, Interfaces, Forms, toolsystemform, ToolDemo;
 begin
   Application.Initialize;
   Application.CreateForm(TSystemForm, SystemForm);

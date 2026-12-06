@@ -3,39 +3,67 @@ object ImagemodelsWindow: TImagemodelsLayout
   Top = 100
   Width = 720
   Height = 600
+  ClientWidth = 720
+  ClientHeight = 600
+  Constraints.MinWidth = 420
+  Constraints.MinHeight = 340
   Caption = 'FreeDelphi | AI image models'
   object LayoutGenerateButton: TButton
-    Top = 140
-    Align = alTop
+    Left = 12
+    Top = 150
+    Width = 696
+    Height = 36
+    Anchors = [akLeft, akTop, akRight]
     Caption = 'Generate image'
   end
   object LayoutModels: TComboBox
-    Top = 104
-    Align = alTop
+    Left = 12
+    Top = 112
+    Width = 696
+    Height = 28
+    Anchors = [akLeft, akTop, akRight]
   end
   object LayoutPromptEdit: TEdit
-    Align = alTop
-    Top = 70
+    Left = 12
+    Top = 78
+    Width = 696
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
     TextHint = 'Image prompt'
     Text = 'A small blue sailboat on a calm lake, flat illustration'
   end
   object LayoutBaseEdit: TEdit
-    Align = alTop
-    Top = 30
+    Left = 12
+    Top = 44
+    Width = 696
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
     TextHint = 'API Base URL'
   end
   object LayoutKeyEdit: TEdit
-    Align = alTop
-    Top = 0
+    Left = 12
+    Top = 10
+    Width = 696
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
     TextHint = 'Independent application API key'
     PasswordChar = '*'
   end
   object LayoutStatus: TLabel
-    Align = alBottom
+    Left = 12
+    Top = 574
+    Width = 696
+    Height = 22
+    Anchors = [akLeft, akRight, akBottom]
+    AutoSize = False
     Caption = 'Enter the application API key and choose a model.'
   end
   object LayoutPreview: TFDImageViewer
-    Align = alClient
+    Left = 12
+    Top = 198
+    Width = 696
+    Height = 366
+    Anchors = [akLeft, akTop, akRight, akBottom]
   end
   object Environment: TFDAIEnvironment
     BaseURL = 'https://zenmux.ai/api/v1'

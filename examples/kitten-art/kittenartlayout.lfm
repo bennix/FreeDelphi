@@ -3,39 +3,68 @@ object KittenartWindow: TKittenartLayout
   Top = 100
   Width = 720
   Height = 600
-  Caption = '画一只小猫 · openai/gpt-image-2.5-flare'
+  ClientWidth = 720
+  ClientHeight = 600
+  Constraints.MinWidth = 420
+  Constraints.MinHeight = 340
+  Caption = '画一只小猫 · openai/gpt-image-2.6-flare'
   object LayoutGenerateButton: TButton
-    Top = 140
-    Align = alTop
+    Left = 12
+    Top = 112
+    Width = 696
+    Height = 36
+    Anchors = [akLeft, akTop, akRight]
     Caption = '画一只小猫'
   end
   object LayoutSaveButton: TButton
-    Align = alBottom
+    Left = 12
+    Top = 530
+    Width = 696
+    Height = 36
+    Anchors = [akLeft, akRight, akBottom]
     Caption = '保存小猫图片（PNG）'
   end
   object LayoutPromptEdit: TEdit
-    Align = alTop
-    Top = 70
+    Left = 12
+    Top = 78
+    Width = 696
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
     TextHint = 'Image prompt'
     Text = '画一只坐在窗台上的橘色小猫，柔和的自然光，画面中只有一只猫。'
   end
   object LayoutBaseEdit: TEdit
-    Align = alTop
-    Top = 30
+    Left = 12
+    Top = 44
+    Width = 696
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
     TextHint = 'API Base URL'
   end
   object LayoutKeyEdit: TEdit
-    Align = alTop
-    Top = 0
+    Left = 12
+    Top = 10
+    Width = 696
+    Height = 26
+    Anchors = [akLeft, akTop, akRight]
     TextHint = 'Independent application API key'
     PasswordChar = '*'
   end
   object LayoutStatus: TLabel
-    Align = alBottom
+    Left = 12
+    Top = 574
+    Width = 696
+    Height = 22
+    Anchors = [akLeft, akRight, akBottom]
+    AutoSize = False
     Caption = '输入应用自己的 ZenMux API Key 后点击绘图。'
   end
   object LayoutPreview: TFDImageViewer
-    Align = alClient
+    Left = 12
+    Top = 160
+    Width = 696
+    Height = 360
+    Anchors = [akLeft, akTop, akRight, akBottom]
   end
   object Environment: TFDAIEnvironment
     BaseURL = 'https://zenmux.ai/api/v1'

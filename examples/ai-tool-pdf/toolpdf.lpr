@@ -1,6 +1,6 @@
 program toolpdf;
 {$mode objfpc}{$H+}
-uses cthreads, Interfaces, Forms, toolpdfform, ToolDemo;
+uses cthreads, FDCocoaFloat, Interfaces, Forms, toolpdfform, ToolDemo;
 begin
   Application.Initialize;
   Application.CreateForm(TPdfForm, PdfForm);
